@@ -56,6 +56,26 @@
 | **🗣️ Dit** | Ce que dit l'utilisateur | *"Je souhaite commander un repas pour ce midi facilement et rapidement."* |
 | **⚡ Fait** | Ce que l'utilisateur fait | Se rend sur le site et choisit un repas en avance pour son déjeuner. |
 
-Parcours du client
+---
 
-Choisi un repas disponibles --> Sélectionne le nombre de repas --> Envoyer la commande au panier --> Dans le panier entre son nom, prénom et numéro de télephone --> Valider la commande --> Recoit la confirmation de la commande par notification web --> Le client viens récuperer son repas a l'heure prévu et paye sur place
+## 🛒 Parcours du client
+
+```mermaid
+flowchart LR
+    A["1. Choisit un repas disponible"] --> B["2. Sélectionne le nombre de repas"]
+    B --> C["3. Envoie la commande au panier"]
+    C --> D["4. Entre nom, prénom et téléphone"]
+    D --> E["5. Valide la commande"]
+    E --> F["6. Reçoit la confirmation par notification web"]
+    F --> G["7. Récupère son repas à l'heure prévue et paie sur place"]
+```
+
+| Étape | Action du client |
+| :--- | :--- |
+| **1. Choix du repas** | Choisit un repas disponible. |
+| **2. Quantité** | Sélectionne le nombre de repas. |
+| **3. Panier** | Envoie la commande au panier. |
+| **4. Coordonnées** | Dans le panier, entre son nom, son prénom et son numéro de téléphone. |
+| **5. Validation** | Valide la commande. |
+| **6. Confirmation** | Reçoit la confirmation de la commande par notification web. |
+| **7. Retrait & paiement** | Vient récupérer son repas à l'heure prévue et paie sur place. |
