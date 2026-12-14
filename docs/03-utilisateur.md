@@ -56,3 +56,6 @@
 | **🗣️ Dit** | Ce que dit l'utilisateur | *"Je souhaite commander un repas pour ce midi facilement et rapidement."* |
 | **⚡ Fait** | Ce que l'utilisateur fait | Se rend sur le site et choisit un repas en avance pour son déjeuner. |
 
+Parcours du client
+
+Choisi un repas disponibles --> Sélectionne le nombre de repas --> Envoyer la commande au panier --> Dans le panier entre son nom, prénom et numéro de télephone --> Valider la commande --> Recoit la confirmation de la commande par notification web --> Le client viens récuperer son repas a l'heure prévu et paye sur place
