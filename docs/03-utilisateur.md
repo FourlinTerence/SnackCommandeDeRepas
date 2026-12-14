@@ -43,3 +43,16 @@
 | **🎯 Objectif** | Habitué à appeler pour commander son repas, il souhaite pouvoir continuer à commander. |
 | **😤 Frustration** | Il n'est plus possible d'appeler pour passer commande et il ne veut pas se rendre au snack sans connaître à l'avance les repas disponibles. |
 | **💻 Rapport au numérique** | Pas à l'aise avec les appareils ; utilise de temps en temps les réseaux sociaux pour rester en contact avec sa famille, mais sans plus. |
+
+
+Carte d'emphatie
+
+Partie - Question - Exemple
+
+Pense - Ce que pense l'utilisateur - Commander rapidement un ou plusieurs repas, avec une description précise des choix sans perte de temps
+
+Voit - Ce que voit l'utilisateur - Les menus du jours avec des informations précise tout en sachant quel plat n'est plus disponible
+
+Dit - Ce que dit l'utilisateur - "Je souhaite commander un repas pour ce midi facilement et rapidement"
+
+Fait - Ce que l'utilisateur fait - Se rend sur le site et choisit un repas en avance pour son déjeuner
