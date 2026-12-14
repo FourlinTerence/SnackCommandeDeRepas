@@ -45,14 +45,14 @@
 | **💻 Rapport au numérique** | Pas à l'aise avec les appareils ; utilise de temps en temps les réseaux sociaux pour rester en contact avec sa famille, mais sans plus. |
 
 
-Carte d'emphatie
+---
 
-Partie - Question - Exemple
+## 🧠 Carte d'empathie
 
-Pense - Ce que pense l'utilisateur - Commander rapidement un ou plusieurs repas, avec une description précise des choix sans perte de temps
+| 🧩 Partie | ❓ Question | 💡 Exemple |
+| :--- | :--- | :--- |
+| **💭 Pense** | Ce que pense l'utilisateur | Commander rapidement un ou plusieurs repas, avec une description précise des choix, sans perte de temps. |
+| **👀 Voit** | Ce que voit l'utilisateur | Les menus du jour avec des informations précises, tout en sachant quel plat n'est plus disponible. |
+| **🗣️ Dit** | Ce que dit l'utilisateur | *"Je souhaite commander un repas pour ce midi facilement et rapidement."* |
+| **⚡ Fait** | Ce que l'utilisateur fait | Se rend sur le site et choisit un repas en avance pour son déjeuner. |
 
-Voit - Ce que voit l'utilisateur - Les menus du jours avec des informations précise tout en sachant quel plat n'est plus disponible
-
-Dit - Ce que dit l'utilisateur - "Je souhaite commander un repas pour ce midi facilement et rapidement"
-
-Fait - Ce que l'utilisateur fait - Se rend sur le site et choisit un repas en avance pour son déjeuner
