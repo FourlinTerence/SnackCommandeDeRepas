@@ -1,10 +1,12 @@
-Tableau des actions 
-Qui? - Fait quoi? - Echeance? - Moyen?
+# Compte rendu
 
-Vous - Création du compte rendu - Au plus vite - ficher compte-rendu dans un projet sur github
+---
 
-Client - Valider ou corriger le compte rendu  - Avant la séquence 3 - Contacter apres avoir vu les fichier  sur github
+## 📋 Tableau des actions
 
-Vous - Création du benchmark, des personnas et du parcours utilisateur - Avant la séquence 3
-
-Vous - Proposer des solutions pour répondre au attente du client - Pendant la séquence 3 - Présentation au client
+| 👤 Qui ? | 🛠️ Fait quoi ? | ⏳ Échéance | 📡 Moyen |
+| :--- | :--- | :--- | :--- |
+| **Vous** | Créer le compte rendu | Au plus vite | Fichier compte rendu dans un projet sur GitHub |
+| **Client** | Valider ou corriger le compte rendu | Avant la séquence 3 | Prise de contact après consultation des fichiers sur GitHub |
+| **Vous** | Créer le benchmark, les personas et le parcours utilisateur | Avant la séquence 3 | — |
+| **Vous** | Proposer des solutions pour répondre aux attentes du client | Pendant la séquence 3 | Présentation au client |
