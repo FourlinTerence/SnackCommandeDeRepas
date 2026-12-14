@@ -33,3 +33,5 @@ Nom du repas, image, allergène, le prix, et possible une description. Réutilis
 - Quelles sont les informations que vous souhaitez avoir sur le client qui commande?
 Nom prénom numéro de téléphone
 
+- Quelles sont les informations que vous souhaitez avoir sur le client qui commande?
+Nom prénom numéro de téléphone
