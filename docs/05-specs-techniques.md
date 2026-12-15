@@ -13,20 +13,22 @@ flowchart TB
         GERANT["👨‍🍳 Gérant — M. Payet (Mobile ou PC)"]
     end
 
-    subgraph FRONT ["2. Frontend Web Responsive"]
-        UI_CLIENT["🍽️ Espace Client : carte du jour, modale plat, panier, confirmation écran"]
-        UI_ADMIN["⚙️ Espace Gérant : gestion fiches, disponibilités, commandes du jour"]
-    end
+    subgraph SERVER ["Hébergement InfinityFree (Serveur Apache / PHP / MySQL)"]
+        subgraph FRONT ["2. Frontend Web Pur (HTML5 / CSS3 / Vanilla JS)"]
+            UI_CLIENT["🍽️ Espace Client : carte du jour, modale native, panier, confirmation écran"]
+            UI_ADMIN["⚙️ Espace Gérant : gestion fiches, disponibilités, commandes du jour"]
+        end
 
-    subgraph BACK ["3. Backend / API Métier"]
-        AUTH["🔐 Authentification Gérant"]
-        API_MENU["📋 Service Carte & Disponibilités"]
-        API_CMD["🛒 Service Commandes & Créneaux (9h-11h / 16h-19h)"]
-    end
+        subgraph BACK ["3. Backend PHP Pur (PDO & Sessions)"]
+            AUTH["🔐 Authentification Gérant (session PHP)"]
+            API_MENU["📋 Gestion Carte & Disponibilités (PHP)"]
+            API_CMD["🛒 Gestion Commandes & Créneaux 9h-11h / 16h-19h (PHP)"]
+        end
 
-    subgraph DATA ["4. Données & Médias"]
-        DB[("🗄️ Base de données : plats, options, allergènes, commandes")]
-        IMG["🖼️ Stockage des photos des plats"]
+        subgraph DATA ["4. Persistance & Médias"]
+            DB[("🗄️ Base de données MySQL : plats, options, allergènes, commandes")]
+            IMG["🖼️ Dossier images serveur : photos compressées des plats"]
+        end
     end
 
     CLIENT --> QR
@@ -35,15 +37,15 @@ flowchart TB
     RS -->|HTTPS| UI_CLIENT
     GERANT -->|HTTPS| UI_ADMIN
 
-    UI_CLIENT -->|Lecture carte et disponibilités| API_MENU
+    UI_CLIENT -->|Chargement carte et disponibilités| API_MENU
     UI_CLIENT -->|Enregistrement commande| API_CMD
 
     UI_ADMIN -->|Connexion| AUTH
     UI_ADMIN -->|CRUD fiches et statut disponible| API_MENU
     UI_ADMIN -->|Suivi, statut retrait et suppression| API_CMD
 
-    AUTH -.->|Sécurise les écritures| API_MENU
-    AUTH -.->|Sécurise la lecture et suppression| API_CMD
+    AUTH -.->|Protège les écritures| API_MENU
+    AUTH -.->|Protège la lecture et suppression| API_CMD
 
     API_MENU --> DB
     API_MENU --> IMG
@@ -52,11 +54,34 @@ flowchart TB
 
 ---
 
+## 🌐 Serveur et hébergement
+
+| Environnement | Solution | Détails et justification |
+| :--- | :--- | :--- |
+| **Production** | **InfinityFree** | Hébergement mutualisé **gratuit** (Apache, PHP, MySQL, certificat SSL HTTPS gratuit). Répond à la contrainte budgétaire du client (**400 € en une seule fois, aucun frais d'hébergement récurrent**). |
+| **Développement local** | **XAMPP** *(Apache + PHP + MySQL / phpMyAdmin)* | Environnement local complet permettant de développer et tester l'application avant le déploiement sur InfinityFree. |
+
+---
+
+## 🛠️ Technologies utilisées (sans framework ni bibliothèque)
+
+| Catégorie | Technologie | Rôle dans le projet |
+| :--- | :--- | :--- |
+| **Structure** | **HTML5 pur** | Pages sémantiques et balise native `<dialog>` pour la fenêtre modale de détail d'un plat (aucune bibliothèque CSS/JS requise). |
+| **Mise en page & Icônes** | **CSS3 pur & SVG natifs** | Design *mobile-first* léger (Flexbox / CSS Grid) et icônes SVG intégrées directement pour éviter le chargement de polices d'icônes externes. |
+| **Interactivité Frontend** | **JavaScript pur (Vanilla JS)** | Gestion du panier côté client (`localStorage`), calcul du total, ouverture de `<dialog>`, validation des champs et rafraîchissement léger côté gérant. |
+| **Langage Backend** | **PHP pur** *(PDO & Sessions)* | Logique métier côté serveur sans framework : contrôle des créneaux horaires (`9 h–11 h` / `16 h–19 h`), enregistrement des commandes, upload/compression des photos, authentification du gérant (`password_hash`) et requêtes SQL préparées via **PDO**. |
+| **Base de données** | **MySQL** *(via phpMyAdmin)* | Stockage structuré des plats, options, allergènes, disponibilités et commandes. |
+| **Accès & Partage** | **QR Code statique** | QR code imprimé (comptoir / vitrine) pointant vers l'URL du site (généré en amont, aucune librairie embarquée sur le site). |
+| **Versioning** | **Git & GitHub** | Suivi des versions du code et de la documentation du projet. |
+
+---
+
 ## 🧩 Détail des briques d'architecture
 
 | Couche | Composant | Rôle principal | Contraintes prises en compte |
 | :--- | :--- | :--- | :--- |
 | **1. Points d'accès** | QR Code & Réseaux sociaux | Point d'entrée direct vers l'application web sans installation. | Aucun compte client requis ; compatible tout navigateur mobile et PC. |
-| **2. Frontend** | Espace Client & Espace Gérant | Interface légère *mobile-first* : consultation, modale plat, panier, écran de confirmation et interface d'administration. | Optimisée pour un chargement rapide lors du pic avant 12 h (images compressées). |
-| **3. Backend / API** | Services Carte, Commandes & Auth | Contrôle des créneaux horaires (`9 h–11 h` / `16 h–19 h`), gestion des plats disponibles, enregistrement des commandes et protection de l'accès gérant. | Zéro paiement en ligne ; accès gérant sécurisé (création/édition des fiches, lecture et suppression des commandes). |
-| **4. Données & Médias** | Base de données & Stockage photos | Stockage des fiches repas réutilisables (nom, prix, description, allergènes, options, disponibilité), des photos et des commandes du jour. | Hébergement gratuit ou à coût nul/minimal pour respecter le budget unique de **400 €** sans abonnement. |
+| **2. Frontend pur** | Espace Client & Espace Gérant | Interface ultra-légère *mobile-first* sans framework : consultation, modale `<dialog>`, panier, écran de confirmation et administration. | Temps de chargement minimal lors du pic avant 12 h (zéro dépendance externe, images légères). |
+| **3. Backend PHP pur** | Carte, Commandes & Auth | Contrôle des créneaux horaires (`9 h–11 h` / `16 h–19 h`), gestion des plats disponibles, enregistrement des commandes et protection de l'accès gérant. | Zéro paiement en ligne ; sécurité native PHP (`PDO`, sessions, `htmlspecialchars`, jeton CSRF). |
+| **4. Données & Médias** | MySQL & Dossier images | Stockage des fiches repas réutilisables (nom, prix, description, allergènes, options, disponibilité), des photos et des commandes du jour. | Hébergement gratuit sur **InfinityFree** respectant le budget unique de **400 €** sans abonnement. |
