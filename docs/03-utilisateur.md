@@ -79,3 +79,19 @@ flowchart LR
 | **5. Validation** | Valide la commande. |
 | **6. Confirmation** | Reçoit la confirmation de la commande par notification web. |
 | **7. Retrait & paiement** | Vient récupérer son repas à l'heure prévue et paie sur place. |
+
+
+Le benchmark
+
+1 - croutygame.com
+Ce que l'on garde: Les images sont bien visible en version mobile
+                   Le site est attirant visuellement
+
+Ce quon évite: Tres peu d'information sur les plats de la carte
+               Aucune information sur la disponibilité
+
+2 - ubereats.com/store/les-bons-enfants-saint-denis/y122xG8WW7mCd98ihpzQpA?diningMode=DELIVERY&ps=1&sc=SEARCH_SUGGESTION
+
+Ce que l'on garde: Lorsque l'on clique sur une carte, cela ouvre un modal qui donne plus de description du plat et des choix d options comme le fait d ajouter du piment ou le nombre de plat que l'on souhaite
+
+ce que l'on évite: Quelque information inutile comme le volume de la barquette, surtout qu ils ont tous le meme volume, la possibilité d'ajouter des boissons a la commande, le commandittaire souhaite que les clients commandent les boissons sur place lorsqu'ils viennent chercher le repas.
