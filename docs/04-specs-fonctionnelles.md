@@ -83,6 +83,19 @@
 
 ---
 
+## 🗺️ Story Map
+
+> Lecture **horizontale** : parcours chronologique (Client puis Gérant). Lecture **verticale** : découpage par version (MVP → MVP+ → V2).
+
+| Parcours →<br>Version ↓ | 1. Découvrir la carte *(Client)* | 2. Choisir & Panier *(Client)* | 3. Valider & Confirmer *(Client)* | 4. Gérer les repas *(Gérant)* | 5. Suivre les commandes *(Gérant)* |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **🎯 Activité** | Accéder au site et voir l'offre du jour | Consulter les détails et composer sa commande | Envoyer la commande sans compte | Mettre à jour la carte et les stocks | Préparer les repas et gérer la liste |
+| **🔴 Release 1**<br>*(MVP)* | • Accès QR code & lien réseaux sociaux *(BL-11)*<br>• Carte du jour mobile : 3/4 plats, photos, prix *(US-C1 / CA-01)*<br>• Plats épuisés visibles et bloqués *(CA-02)* | • Modale plat : description, allergènes, options ex. piment, quantité *(US-C2 / CA-03)*<br>• Sans boissons en ligne *(CA-04)*<br>• Panier multi-repas & total *(US-C3 / CA-05)* | • Saisie nom, prénom, téléphone *(US-C4 / CA-06, CA-07)*<br>• Créneau **9 h–11 h** *(CA-08)* & espèces au retrait<br>• Confirmation & notif. web *(US-C5 / CA-09)* | • Créer, modifier et réutiliser les fiches repas *(US-G1 / CA-11)*<br>• Passer un plat « Indisponible » en 1 clic sur mobile *(US-G2 / CA-12)* | • Page mobile « Commandes du jour » *(US-G3 / CA-13)*<br>• Suppression des commandes : 1 par 1 ou « Tout supprimer » *(US-G4 / CA-14)* |
+| **🟠 Release 2**<br>*(MVP+ à confirmer)* | — | — | • Créneau de commande du soir **16 h–19 h** *(BL-12)* | — | • Alerte sonore à chaque nouvelle commande *(BL-13)*<br>• Marquage explicite « Retirée » / « Non retirée » *(BL-14)* |
+| **🔵 Release 3**<br>*(V2 — Post-MVP)* | — | — | • Détection temps réel d'un plat épuisé avant validation *(CA-10 / BL-15)* | — | • Blocage d'un numéro ne venant jamais retirer *(BL-16)* |
+
+---
+
 ## 📦 Backlog produit
 
 | ID | Tâche / Fonctionnalité | US / CA liés | Priorité | Lot / Sprint | Statut |
