@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="760" viewBox="0 0 1360 760">
+  <defs>
+    <marker id="open-arrow" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M 2 2 L 12 7 L 2 12" fill="none" stroke="#4A4642" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .bg { fill: #F7F4EF; }
+      .title { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-size: 34px; font-weight: 700; fill: #22201E; }
+      .system-box { fill: #FAF8F5; stroke: #4A4642; stroke-width: 1.6; }
+      .system-title { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-size: 16px; font-weight: 500; fill: #4A4642; }
+      .usecase { fill: #FAF8F5; stroke: #4A4642; stroke-width: 1.6; }
+      .usecase-text { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-size: 15.5px; font-weight: 500; fill: #22201E; text-anchor: middle; dominant-baseline: central; }
+      .actor-stroke { fill: none; stroke: #22201E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .actor-label { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #22201E; text-anchor: middle; }
+      .actor-sec-stroke { fill: none; stroke: #78736E; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .actor-sec-label { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #5E5A56; text-anchor: middle; }
+      .assoc { stroke: #635E59; stroke-width: 1.5; fill: none; }
+      .assoc-sec { stroke: #78736E; stroke-width: 1.5; fill: none; }
+      .dep { stroke: #4A4642; stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; marker-end: url(#open-arrow); }
+      .stereotype { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #4A4642; }
+      .caption { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; font-size: 16.5px; fill: #4A4642; }
+    </style>
+  </defs>
+
+  <!-- Fond -->
+  <rect class="bg" x="0" y="0" width="1360" height="760"/>
+
+  <!-- Titre + soulignement rouge style schéma -->
+  <text class="title" x="44" y="64">Le diagramme de cas d'utilisation</text>
+  <path d="M 326 74 Q 465 78 604 73" fill="none" stroke="#A83832" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Cadre du système (l'application) -->
+  <rect class="system-box" x="260" y="112" width="840" height="568" rx="6" ry="6"/>
+  <text class="system-title" x="280" y="140">Snack Ti Payet — Application de commande</text>
+
+  <!-- Acteur gauche : Client -->
+  <g id="actor-client">
+    <circle class="actor-stroke" cx="115" cy="312" r="16"/>
+    <line class="actor-stroke" x1="115" y1="328" x2="115" y2="376"/>
+    <line class="actor-stroke" x1="90" y1="346" x2="140" y2="346"/>
+    <line class="actor-stroke" x1="115" y1="376" x2="94" y2="412"/>
+    <line class="actor-stroke" x1="115" y1="376" x2="136" y2="412"/>
+    <text class="actor-label" x="115" y="438">Client</text>
+  </g>
+
+  <!-- Acteur droite haut : Gérant (M. Payet) -->
+  <g id="actor-gerant">
+    <circle class="actor-stroke" cx="1235" cy="252" r="16"/>
+    <line class="actor-stroke" x1="1235" y1="268" x2="1235" y2="316"/>
+    <line class="actor-stroke" x1="1210" y1="286" x2="1260" y2="286"/>
+    <line class="actor-stroke" x1="1235" y1="316" x2="1214" y2="352"/>
+    <line class="actor-stroke" x1="1235" y1="316" x2="1256" y2="352"/>
+    <text class="actor-label" x="1235" y="378">Gérant (M. Payet)</text>
+  </g>
+
+  <!-- Acteur secondaire droite bas : Notification web -->
+  <g id="actor-notif">
+    <circle class="actor-sec-stroke" cx="1235" cy="566" r="16"/>
+    <line class="actor-sec-stroke" x1="1235" y1="582" x2="1235" y2="630"/>
+    <line class="actor-sec-stroke" x1="1210" y1="600" x2="1260" y2="600"/>
+    <line class="actor-sec-stroke" x1="1235" y1="630" x2="1214" y2="666"/>
+    <line class="actor-sec-stroke" x1="1235" y1="630" x2="1256" y2="666"/>
+    <text class="actor-sec-label" x="1235" y="692">Notification web</text>
+  </g>
+
+  <!-- Cas d'utilisation colonne gauche (Client) -->
+  <ellipse class="usecase" cx="465" cy="200" rx="155" ry="30"/>
+  <text class="usecase-text" x="465" y="200">Consulter les plats du jour</text>
+
+  <ellipse class="usecase" cx="465" cy="306" rx="155" ry="30"/>
+  <text class="usecase-text" x="465" y="306">Voir détails et options d'un plat</text>
+
+  <ellipse class="usecase" cx="465" cy="412" rx="155" ry="30"/>
+  <text class="usecase-text" x="465" y="412">Ajouter des plats au panier</text>
+
+  <ellipse class="usecase" cx="465" cy="518" rx="155" ry="30"/>
+  <text class="usecase-text" x="465" y="518">Valider la commande</text>
+
+  <ellipse class="usecase" cx="465" cy="624" rx="155" ry="30"/>
+  <text class="usecase-text" x="465" y="624">Saisir nom, prénom et téléphone</text>
+
+  <!-- Cas d'utilisation colonne droite (Gérant & Notifications) -->
+  <ellipse class="usecase" cx="905" cy="200" rx="155" ry="30"/>
+  <text class="usecase-text" x="905" y="200">Gérer les fiches repas</text>
+
+  <ellipse class="usecase" cx="905" cy="306" rx="155" ry="30"/>
+  <text class="usecase-text" x="905" y="306">Modifier la disponibilité</text>
+
+  <ellipse class="usecase" cx="905" cy="412" rx="155" ry="30"/>
+  <text class="usecase-text" x="905" y="412">Consulter les commandes du jour</text>
+
+  <ellipse class="usecase" cx="905" cy="518" rx="155" ry="30"/>
+  <text class="usecase-text" x="905" y="518">Marquer « non retirée »</text>
+
+  <ellipse class="usecase" cx="905" cy="624" rx="155" ry="30"/>
+  <text class="usecase-text" x="905" y="624">Envoyer confirmation web</text>
+
+  <!-- Associations Acteur Client -> Cas d'utilisation -->
+  <line class="assoc" x1="145" y1="336" x2="312" y2="206"/>
+  <line class="assoc" x1="145" y1="358" x2="310" y2="412"/>
+  <line class="assoc" x1="145" y1="372" x2="314" y2="512"/>
+
+  <!-- Associations Acteur Gérant -> Cas d'utilisation -->
+  <line class="assoc" x1="1205" y1="278" x2="1058" y2="206"/>
+  <line class="assoc" x1="1205" y1="294" x2="1060" y2="306"/>
+  <line class="assoc" x1="1205" y1="312" x2="1058" y2="406"/>
+
+  <!-- Association Acteur Notification web -> Envoyer confirmation web -->
+  <line class="assoc-sec" x1="1205" y1="624" x2="1060" y2="624"/>
+
+  <!-- Relations <<extend>> et <<include>> -->
+  <!-- Voir détails <<extend>> Consulter les plats du jour -->
+  <line class="dep" x1="465" y1="276" x2="465" y2="233"/>
+  <text class="stereotype" x="476" y="259">«extend»</text>
+
+  <!-- Valider la commande <<include>> Saisir nom, prénom et téléphone -->
+  <line class="dep" x1="465" y1="548" x2="465" y2="591"/>
+  <text class="stereotype" x="476" y="575">«include»</text>
+
+  <!-- Valider la commande <<include>> Envoyer confirmation web -->
+  <line class="dep" x1="608" y1="530" x2="762" y2="610"/>
+  <text class="stereotype" x="688" y="562">«include»</text>
+
+  <!-- Marquer « non retirée » <<extend>> Consulter les commandes du jour -->
+  <line class="dep" x1="905" y1="488" x2="905" y2="445"/>
+  <text class="stereotype" x="916" y="471">«extend»</text>
+
+  <!-- Légende en bas -->
+  <text class="caption" x="44" y="726">Le cadre, c'est l'application. Les acteurs restent dehors. «include» : étape obligatoire ; «extend» : étape optionnelle.</text>
+</svg>
