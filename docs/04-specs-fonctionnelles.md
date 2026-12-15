@@ -81,4 +81,28 @@
 | **🔵 Could have**<br>*(Confort — V2 / après MVP)* | • Détection en temps réel d'un plat devenu indisponible juste avant validation<br>• Blocage d'un numéro de téléphone qui ne vient jamais récupérer ses commandes | **US-C5** *(CA-10)*<br>*(Évolution issue du compte rendu)* | Non obligatoire pour le MVP ; amélioration de confort et de fiabilité pour une version suivante. |
 | **⚪ Won't have**<br>*(Hors périmètre)* | • Paiement en ligne<br>• Création de compte client<br>• Ajout de boissons en ligne | — | Explicitement écarté par le client (espèces sur place uniquement, pas de compte, boissons vendues sur place). |
 
+---
+
+## 📦 Backlog produit
+
+| ID | Tâche / Fonctionnalité | US / CA liés | Priorité | Lot / Sprint | Statut |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **BL-01** | Mise en place de la structure technique et hébergement sans frais (ou coût minimal dans le budget de 400 €) | *Transverse* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-02** | Page d'accueil & carte du jour responsive mobile (3 plats en semaine, 4 le vendredi ; plats épuisés visibles et bloqués) | **US-C1** *(CA-01, CA-02)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-03** | Modale de détail d'un plat (description, allergènes, options ex. piment, quantité, sans boissons) | **US-C2** *(CA-03, CA-04)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-04** | Panier multi-repas (ajout, modification des quantités, suppression, calcul du total à régler sur place) | **US-C3** *(CA-05)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-05** | Formulaire & validation sans compte (nom, prénom, téléphone, contrôle des champs, créneau **9 h–11 h**, rappel paiement espèces) | **US-C4** *(CA-06, CA-07, CA-08)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-06** | Écran de confirmation et envoi de notification web au client | **US-C5** *(CA-09)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-07** | Interface gérant : création, modification et réutilisation des fiches repas | **US-G1** *(CA-11)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-08** | Interface gérant : bascule rapide d'un plat en « Indisponible » depuis mobile | **US-G2** *(CA-12)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-09** | Interface gérant : page mobile « Commandes du jour » (nom, prénom, téléphone, plats et quantités) | **US-G3** *(CA-13)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-10** | Interface gérant : suppression des commandes (une par une ou bouton « Tout supprimer » pour vider chaque matin) | **US-G4** *(CA-14)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-11** | Génération du QR code (comptoir / vitrine) et lien de partage Facebook / Instagram | *Transverse* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-12** | Activation du créneau de commande du soir (**16 h–19 h**) | **US-C4** | 🟠 Should have | Sprint 2 — MVP+ | À confirmer |
+| **BL-13** | Alerte sonore côté gérant sur la page « Commandes du jour » à chaque nouvelle commande | **US-G3** *(CA-13)* | 🟠 Should have | Sprint 2 — MVP+ | À confirmer |
+| **BL-14** | Marquage explicite des commandes « Retirée » / « Non retirée » | **US-G4** *(CA-14)* | 🟠 Should have | Sprint 2 — MVP+ | À confirmer |
+| **BL-15** | Détection en temps réel d'un plat passé en indisponible juste avant la validation | **US-C5** *(CA-10)* | 🔵 Could have | V2 — Post-MVP | Backlog V2 |
+| **BL-16** | Blocage d'un numéro de téléphone ne venant jamais récupérer ses commandes | *Évolution compte rendu* | 🔵 Could have | V2 — Post-MVP | Backlog V2 |
+
+
 
