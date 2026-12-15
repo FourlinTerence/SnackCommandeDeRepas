@@ -47,7 +47,7 @@
 | **US-G1** | Gérer les fiches repas | En tant que **gérant**, je veux créer, modifier et réutiliser les fiches repas depuis mon support afin de mettre à jour la carte du jour facilement sans tout ressaisir. |
 | **US-G2** | Modifier la disponibilité | En tant que **gérant**, je veux marquer rapidement un plat comme « indisponible » depuis mon téléphone afin de ne plus recevoir de commandes dessus, tout en le laissant visible aux clients. |
 | **US-G3** | Consulter les commandes du jour | En tant que **gérant**, je veux voir les commandes des clients à l'avance et être averti à chaque nouvelle commande afin de gagner du temps et de cuisiner sans répondre au téléphone. |
-| **US-G4** | Marquer « non retirée » | En tant que **gérant**, je veux pouvoir suivre le statut des commandes et marquer celles qui n'ont pas été récupérées afin de limiter les pertes malgré l'absence de paiement à l'avance. |
+| **US-G4** | Marquer « non retirée » | En tant que **gérant**, je veux pouvoir suivre le statut des commandes et supprimer la liste (une par une ou tout d'un coup) quand je le souhaite afin de limiter les pertes et repartir sur une liste propre chaque matin. |
 
 ---
 
@@ -68,5 +68,17 @@
 | **CA-11** | **US-G1** | Gestion des fiches repas | Le gérant est sur son interface de gestion (mobile ou autre support). | Il crée, modifie ou réutilise une fiche (nom, photo, prix, description, allergènes, options). | La carte côté client est mise à jour immédiatement avec les nouvelles informations. |
 | **CA-12** | **US-G2** | Passage rapide en indisponible | Un plat n'est plus disponible en cuisine. | Le gérant bascule son statut sur « Indisponible » depuis son mobile. | Le plat passe aussitôt en indisponible côté client et ne peut plus être commandé. |
 | **CA-13** | **US-G3** | Suivi des commandes du jour | Le gérant a la page « Commandes du jour » ouverte sur son téléphone. | Une nouvelle commande est validée par un client. | La commande apparaît avec nom, prénom, téléphone, plats et quantités, accompagnée d'un signal sonore *(proposition à confirmer)*. |
-| **CA-14** | **US-G4** | Statut retrait et rétention 30 jours | Une commande figure dans la liste du jour. | Le client vient ou non la récupérer, puis après 30 jours. | Le gérant peut marquer la commande « Retirée » ou « Non retirée », et les commandes de plus de 30 jours sont supprimées *(propositions à confirmer)*. |
+| **CA-14** | **US-G4** | Suivi des retraits et suppression des commandes | Une ou plusieurs commandes figurent dans la liste du gérant. | Le client vient ou non la récupérer, puis le gérant souhaite vider sa liste *(recommandé chaque matin avant les nouvelles commandes)*. | Le gérant peut marquer une commande « Retirée » / « Non retirée », et supprimer les commandes **une par une** ou **toutes d'un coup** via un bouton dédié. |
+
+---
+
+## 🎯 Tableau de priorisation (MoSCoW)
+
+| Priorité | Éléments concernés | User Stories / Critères | Justification |
+| :--- | :--- | :--- | :--- |
+| **🔴 Must have**<br>*(Indispensable — MVP)* | • Carte du jour & plats indisponibles visibles mais bloqués<br>• Fiche détaillée / modale (description, allergènes, options, sans boissons)<br>• Panier multi-repas<br>• Validation sans compte (nom, prénom, téléphone) sur le créneau **9 h–11 h** + paiement espèces sur place<br>• Confirmation de prise en compte (affichage / notification web)<br>• Gestion des fiches repas (créer, modifier, réutiliser)<br>• Passage rapide d'un plat en « Indisponible »<br>• Page mobile « Commandes du jour »<br>• Suppression manuelle des commandes (une par une ou tout supprimer) | **US-C1 à US-C5**, **US-G1 à US-G4**<br>*(CA-01 à CA-09, CA-11 à CA-14)* | Cœur fonctionnel indispensable pour supprimer les appels téléphoniques le matin dans le budget (400 €) et les délais demandés. |
+| **🟠 Should have**<br>*(Important — à inclure si possible)* | • Ouverture des commandes du soir (**16 h–19 h**)<br>• Alerte sonore à chaque nouvelle commande côté gérant<br>• Marquage explicite « Retirée » / « Non retirée » | **US-C4** *(créneau soir)*, **US-G3** *(CA-13 son)*, **US-G4** *(CA-14 statut)* | Apporte un vrai confort opérationnel au gérant ; périmètre à confirmer selon le temps disponible pour le MVP. |
+| **🔵 Could have**<br>*(Confort — V2 / après MVP)* | • Détection en temps réel d'un plat devenu indisponible juste avant validation<br>• Blocage d'un numéro de téléphone qui ne vient jamais récupérer ses commandes | **US-C5** *(CA-10)*<br>*(Évolution issue du compte rendu)* | Non obligatoire pour le MVP ; amélioration de confort et de fiabilité pour une version suivante. |
+| **⚪ Won't have**<br>*(Hors périmètre)* | • Paiement en ligne<br>• Création de compte client<br>• Ajout de boissons en ligne | — | Explicitement écarté par le client (espèces sur place uniquement, pas de compte, boissons vendues sur place). |
+
 
