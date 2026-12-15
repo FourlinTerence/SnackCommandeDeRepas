@@ -66,7 +66,7 @@ flowchart LR
     B --> C["3. Envoie la commande au panier"]
     C --> D["4. Entre nom, prénom et téléphone"]
     D --> E["5. Valide la commande"]
-    E --> F["6. Reçoit la confirmation par notification web"]
+    E --> F["6. Voit la confirmation à l'écran"]
     F --> G["7. Récupère son repas à l'heure prévue et paie sur place"]
 ```
 
@@ -77,7 +77,7 @@ flowchart LR
 | **3. Panier** | Envoie la commande au panier. |
 | **4. Coordonnées** | Dans le panier, entre son nom, son prénom et son numéro de téléphone. |
 | **5. Validation** | Valide la commande. |
-| **6. Confirmation** | Reçoit la confirmation de la commande par notification web. |
+| **6. Confirmation** | Voit la confirmation de la commande directement à l'écran. |
 | **7. Retrait & paiement** | Vient récupérer son repas à l'heure prévue et paie sur place. |
 
 

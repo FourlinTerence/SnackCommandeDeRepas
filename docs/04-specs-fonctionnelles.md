@@ -23,7 +23,7 @@
 | **Gérant (M. Payet)** | Modifier la disponibilité | Indiquer manuellement quand un plat n'est plus disponible. |
 | **Gérant (M. Payet)** | Consulter les commandes du jour | Suivi des commandes sur mobile (nom, prénom, téléphone, plats) avec alerte sonore proposée. |
 | **Gérant (M. Payet)** | Marquer « non retirée » *(«extend»)* | Action proposée pour signaler les commandes non récupérées sur place. |
-| **Notification web** | Envoyer confirmation web *(«include»)* | Notification web envoyée au client lors de la validation de sa commande. |
+| **Gérant (M. Payet)** | Supprimer des commandes | Suppression manuelle des commandes une par une ou toutes d'un coup (recommandé chaque matin). |
 
 
 ---
@@ -38,7 +38,7 @@
 | **US-C2** | Voir détails et options d'un plat | En tant que **client** (notamment allergique), je veux ouvrir la fiche détaillée d'un plat afin de vérifier sa description, ses allergènes et choisir mes options avant de commander. |
 | **US-C3** | Ajouter des plats au panier | En tant que **client**, je veux créer un panier avec plusieurs plats et quantités afin de passer une commande pour moi et mes collègues en une seule fois. |
 | **US-C4** | Valider la commande sans compte | En tant que **client**, je veux valider ma commande en saisissant uniquement mon nom, mon prénom et mon numéro de téléphone afin de commander rapidement sans créer de compte. |
-| **US-C5** | Envoyer confirmation web | En tant que **client**, je veux être prévenu par notification web si ma commande est bien prise en compte (ou exceptionnellement refusée) afin d'éviter de me déplacer pour rien et de perdre du temps. |
+| **US-C5** | Valider la commande | En tant que **client**, je veux voir immédiatement à l'écran si ma commande est bien prise en compte (ou bloquée si un plat devient indisponible) afin d'éviter de me déplacer pour rien et de perdre du temps. |
 
 ### 👨‍🍳 Côté Gérant (M. Payet)
 
@@ -47,7 +47,7 @@
 | **US-G1** | Gérer les fiches repas | En tant que **gérant**, je veux créer, modifier et réutiliser les fiches repas depuis mon support afin de mettre à jour la carte du jour facilement sans tout ressaisir. |
 | **US-G2** | Modifier la disponibilité | En tant que **gérant**, je veux marquer rapidement un plat comme « indisponible » depuis mon téléphone afin de ne plus recevoir de commandes dessus, tout en le laissant visible aux clients. |
 | **US-G3** | Consulter les commandes du jour | En tant que **gérant**, je veux voir les commandes des clients à l'avance et être averti à chaque nouvelle commande afin de gagner du temps et de cuisiner sans répondre au téléphone. |
-| **US-G4** | Marquer « non retirée » | En tant que **gérant**, je veux pouvoir suivre le statut des commandes et supprimer la liste (une par une ou tout d'un coup) quand je le souhaite afin de limiter les pertes et repartir sur une liste propre chaque matin. |
+| **US-G4** | Supprimer des commandes / Marquer « non retirée » | En tant que **gérant**, je veux pouvoir suivre le statut des commandes et supprimer la liste (une par une ou tout d'un coup) quand je le souhaite afin de limiter les pertes et repartir sur une liste propre chaque matin. |
 
 ---
 
@@ -63,7 +63,7 @@
 | **CA-06** | **US-C4** | Validation sans compte client | Le panier contient au moins un plat et le créneau est ouvert (**9 h–11 h** ou **16 h–19 h** si actif). | Le client saisit nom, prénom et téléphone puis valide. | La commande est enregistrée sans compte ni paiement en ligne, avec mention d'information sur les données et rappel du paiement au retrait. |
 | **CA-07** | **US-C4** | Formulaire client incomplet | Le client tente de valider son panier. | Le nom, le prénom ou le téléphone est manquant ou invalide. | La validation est bloquée et un message d'erreur indique les champs à corriger. |
 | **CA-08** | **US-C4** | Commande hors créneau horaire | Le client visite le site en dehors des plages d'ouverture des commandes. | Il souhaite valider une commande. | La validation est désactivée et les horaires de commande autorisés sont clairement affichés. |
-| **CA-09** | **US-C5** | Confirmation par notification web | Le client valide une commande dont les plats sont disponibles. | La commande est enregistrée par l'application. | Une confirmation s'affiche et le client reçoit une notification web de prise en compte. |
+| **CA-09** | **US-C5** | Confirmation affichée à l'écran | Le client valide une commande dont les plats sont disponibles. | La commande est enregistrée par l'application. | Un écran récapitulatif de confirmation s'affiche immédiatement pour indiquer que la commande est prise en compte. |
 | **CA-10** | **US-C5** | Plat épuisé juste avant validation | Un plat du panier vient de passer en « Indisponible ». | Le client clique sur valider sa commande. | La commande est bloquée et un message invite le client à modifier son choix vers un plat disponible. |
 | **CA-11** | **US-G1** | Gestion des fiches repas | Le gérant est sur son interface de gestion (mobile ou autre support). | Il crée, modifie ou réutilise une fiche (nom, photo, prix, description, allergènes, options). | La carte côté client est mise à jour immédiatement avec les nouvelles informations. |
 | **CA-12** | **US-G2** | Passage rapide en indisponible | Un plat n'est plus disponible en cuisine. | Le gérant bascule son statut sur « Indisponible » depuis son mobile. | Le plat passe aussitôt en indisponible côté client et ne peut plus être commandé. |
@@ -76,7 +76,7 @@
 
 | Priorité | Éléments concernés | User Stories / Critères | Justification |
 | :--- | :--- | :--- | :--- |
-| **🔴 Must have**<br>*(Indispensable — MVP)* | • Carte du jour & plats indisponibles visibles mais bloqués<br>• Fiche détaillée / modale (description, allergènes, options, sans boissons)<br>• Panier multi-repas<br>• Validation sans compte (nom, prénom, téléphone) sur le créneau **9 h–11 h** + paiement espèces sur place<br>• Confirmation de prise en compte (affichage / notification web)<br>• Gestion des fiches repas (créer, modifier, réutiliser)<br>• Passage rapide d'un plat en « Indisponible »<br>• Page mobile « Commandes du jour »<br>• Suppression manuelle des commandes (une par une ou tout supprimer) | **US-C1 à US-C5**, **US-G1 à US-G4**<br>*(CA-01 à CA-09, CA-11 à CA-14)* | Cœur fonctionnel indispensable pour supprimer les appels téléphoniques le matin dans le budget (400 €) et les délais demandés. |
+| **🔴 Must have**<br>*(Indispensable — MVP)* | • Carte du jour & plats indisponibles visibles mais bloqués<br>• Fiche détaillée / modale (description, allergènes, options, sans boissons)<br>• Panier multi-repas<br>• Validation sans compte (nom, prénom, téléphone) sur le créneau **9 h–11 h** + paiement espèces sur place<br>• Confirmation immédiate à l'écran après validation<br>• Gestion des fiches repas (créer, modifier, réutiliser)<br>• Passage rapide d'un plat en « Indisponible »<br>• Page mobile « Commandes du jour »<br>• Suppression manuelle des commandes (une par une ou tout supprimer) | **US-C1 à US-C5**, **US-G1 à US-G4**<br>*(CA-01 à CA-09, CA-11 à CA-14)* | Cœur fonctionnel indispensable pour supprimer les appels téléphoniques le matin dans le budget (400 €) et les délais demandés. |
 | **🟠 Should have**<br>*(Important — à inclure si possible)* | • Ouverture des commandes du soir (**16 h–19 h**)<br>• Alerte sonore à chaque nouvelle commande côté gérant<br>• Marquage explicite « Retirée » / « Non retirée » | **US-C4** *(créneau soir)*, **US-G3** *(CA-13 son)*, **US-G4** *(CA-14 statut)* | Apporte un vrai confort opérationnel au gérant ; périmètre à confirmer selon le temps disponible pour le MVP. |
 | **🔵 Could have**<br>*(Confort — V2 / après MVP)* | • Détection en temps réel d'un plat devenu indisponible juste avant validation<br>• Blocage d'un numéro de téléphone qui ne vient jamais récupérer ses commandes | **US-C5** *(CA-10)*<br>*(Évolution issue du compte rendu)* | Non obligatoire pour le MVP ; amélioration de confort et de fiabilité pour une version suivante. |
 | **⚪ Won't have**<br>*(Hors périmètre)* | • Paiement en ligne<br>• Création de compte client<br>• Ajout de boissons en ligne | — | Explicitement écarté par le client (espèces sur place uniquement, pas de compte, boissons vendues sur place). |
@@ -90,7 +90,7 @@
 | Parcours →<br>Version ↓ | 1. Découvrir la carte *(Client)* | 2. Choisir & Panier *(Client)* | 3. Valider & Confirmer *(Client)* | 4. Gérer les repas *(Gérant)* | 5. Suivre les commandes *(Gérant)* |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **🎯 Activité** | Accéder au site et voir l'offre du jour | Consulter les détails et composer sa commande | Envoyer la commande sans compte | Mettre à jour la carte et les stocks | Préparer les repas et gérer la liste |
-| **🔴 Release 1**<br>*(MVP)* | • Accès QR code & lien réseaux sociaux *(BL-11)*<br>• Carte du jour mobile : 3/4 plats, photos, prix *(US-C1 / CA-01)*<br>• Plats épuisés visibles et bloqués *(CA-02)* | • Modale plat : description, allergènes, options ex. piment, quantité *(US-C2 / CA-03)*<br>• Sans boissons en ligne *(CA-04)*<br>• Panier multi-repas & total *(US-C3 / CA-05)* | • Saisie nom, prénom, téléphone *(US-C4 / CA-06, CA-07)*<br>• Créneau **9 h–11 h** *(CA-08)* & espèces au retrait<br>• Confirmation & notif. web *(US-C5 / CA-09)* | • Créer, modifier et réutiliser les fiches repas *(US-G1 / CA-11)*<br>• Passer un plat « Indisponible » en 1 clic sur mobile *(US-G2 / CA-12)* | • Page mobile « Commandes du jour » *(US-G3 / CA-13)*<br>• Suppression des commandes : 1 par 1 ou « Tout supprimer » *(US-G4 / CA-14)* |
+| **🔴 Release 1**<br>*(MVP)* | • Accès QR code & lien réseaux sociaux *(BL-11)*<br>• Carte du jour mobile : 3/4 plats, photos, prix *(US-C1 / CA-01)*<br>• Plats épuisés visibles et bloqués *(CA-02)* | • Modale plat : description, allergènes, options ex. piment, quantité *(US-C2 / CA-03)*<br>• Sans boissons en ligne *(CA-04)*<br>• Panier multi-repas & total *(US-C3 / CA-05)* | • Saisie nom, prénom, téléphone *(US-C4 / CA-06, CA-07)*<br>• Créneau **9 h–11 h** *(CA-08)* & espèces au retrait<br>• Confirmation affichée à l'écran *(US-C5 / CA-09)* | • Créer, modifier et réutiliser les fiches repas *(US-G1 / CA-11)*<br>• Passer un plat « Indisponible » en 1 clic sur mobile *(US-G2 / CA-12)* | • Page mobile « Commandes du jour » *(US-G3 / CA-13)*<br>• Suppression des commandes : 1 par 1 ou « Tout supprimer » *(US-G4 / CA-14)* |
 | **🟠 Release 2**<br>*(MVP+ à confirmer)* | — | — | • Créneau de commande du soir **16 h–19 h** *(BL-12)* | — | • Alerte sonore à chaque nouvelle commande *(BL-13)*<br>• Marquage explicite « Retirée » / « Non retirée » *(BL-14)* |
 | **🔵 Release 3**<br>*(V2 — Post-MVP)* | — | — | • Détection temps réel d'un plat épuisé avant validation *(CA-10 / BL-15)* | — | • Blocage d'un numéro ne venant jamais retirer *(BL-16)* |
 
@@ -105,7 +105,7 @@
 | **BL-03** | Modale de détail d'un plat (description, allergènes, options ex. piment, quantité, sans boissons) | **US-C2** *(CA-03, CA-04)* | 🔴 Must have | Sprint 1 — MVP | À faire |
 | **BL-04** | Panier multi-repas (ajout, modification des quantités, suppression, calcul du total à régler sur place) | **US-C3** *(CA-05)* | 🔴 Must have | Sprint 1 — MVP | À faire |
 | **BL-05** | Formulaire & validation sans compte (nom, prénom, téléphone, contrôle des champs, créneau **9 h–11 h**, rappel paiement espèces) | **US-C4** *(CA-06, CA-07, CA-08)* | 🔴 Must have | Sprint 1 — MVP | À faire |
-| **BL-06** | Écran de confirmation et envoi de notification web au client | **US-C5** *(CA-09)* | 🔴 Must have | Sprint 1 — MVP | À faire |
+| **BL-06** | Écran récapitulatif de confirmation immédiate de prise en compte de la commande | **US-C5** *(CA-09)* | 🔴 Must have | Sprint 1 — MVP | À faire |
 | **BL-07** | Interface gérant : création, modification et réutilisation des fiches repas | **US-G1** *(CA-11)* | 🔴 Must have | Sprint 1 — MVP | À faire |
 | **BL-08** | Interface gérant : bascule rapide d'un plat en « Indisponible » depuis mobile | **US-G2** *(CA-12)* | 🔴 Must have | Sprint 1 — MVP | À faire |
 | **BL-09** | Interface gérant : page mobile « Commandes du jour » (nom, prénom, téléphone, plats et quantités) | **US-G3** *(CA-13)* | 🔴 Must have | Sprint 1 — MVP | À faire |
