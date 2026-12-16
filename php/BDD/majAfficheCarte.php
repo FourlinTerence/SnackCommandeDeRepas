@@ -1,6 +1,8 @@
 <?php
-// Script d'action du bouton « Masquer » : retire un repas de la carte du jour
-// (le repas reste en base : le gérant pourra le remettre depuis « Gérer les repas »).
+// Script d'action des boutons qui mettent un repas à la carte du jour ou l'en retirent :
+//   - « Retirer » sur la carte (mode administrateur) ;
+//   - « + » / « − » dans le tableau de « Gestion des repas » (retour=gestion).
+// Un repas retiré reste en base : il apparaît « Retiré » dans le tableau, avec un bouton +.
 // Réservé au gérant : session administrateur + jeton CSRF obligatoires, sinon 403.
 require_once 'GestionRepas.php';
 require_once '../Securite.php';
@@ -22,10 +24,18 @@ $connexion = new MaConnexion();
 $gestionRepas = new GestionRepas($connexion);
 $gestionRepas->maj_AfficheCarte($idRepas, $afficheCarte === '1');
 
+// message de confirmation (affiché en haut de la page suivante)
+$repas = $gestionRepas->selectRepas_ID($idRepas);
+if ($repas) {
+    Securite::messageAdmin('succes', $afficheCarte === '1'
+        ? "« " . $repas['Nom_Repas'] . " » est à la carte du jour."
+        : "« " . $repas['Nom_Repas'] . " » est retiré de la carte. Vous le retrouvez dans « Gérer les repas ».");
+}
+
 // retour sur la page d'où vient le clic : la carte, ou « Gérer les repas » (retour=gestion)
 if (($_POST['retour'] ?? '') === 'gestion') {
     header("Location: ../../gestionRepas.php");
 } else {
-    header("Location: ../../index.php#repas-" . $idRepas);
+    header("Location: ../../index.php");
 }
 exit;

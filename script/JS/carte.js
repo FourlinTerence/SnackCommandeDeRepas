@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // remonte jusqu'à elle, donc un seul écouteur suffit pour les deux.
     document.querySelectorAll(".carteRepas[data-id-repas]").forEach(function (carte) {
         carte.addEventListener("click", function (evenement) {
-            // en mode administrateur, les boutons « Mettre indisponible » / « Masquer »
+            // en mode administrateur, les boutons « Modifier », « Mettre indisponible » et « Retirer »
             // sont dans la carte : un clic dessus ne doit pas ouvrir la fenêtre du client
             if (evenement.target.closest(".actionsAdmin")) {
                 return;

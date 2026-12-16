@@ -58,7 +58,6 @@ foreach ($repasCarte as $unRepas) {
     <?php
     // Bandeau du mode administrateur (jamais envoyé aux clients)
     if ($estAdmin) {
-        $pageAdmin = 'carte';
         include "module/moduleBarreAdmin.php";
     }
     ?>
@@ -66,6 +65,8 @@ foreach ($repasCarte as $unRepas) {
     <main class="pageCarte">
 
         <!-- Partie titre et horaires -->
+
+        <?php echo $estAdmin ? Securite::afficherMessageAdmin() : '' ?>
 
         <section class="carteIntro">
             <p class="carteDate"><?php echo dateDuJour() ?></p>
@@ -99,7 +100,7 @@ foreach ($repasCarte as $unRepas) {
                     $idRepas = (int) $unRepas['ID_Repas'];
                     $actionsAdmin = '
                         <div class="actionsAdmin">
-                            <a class="boutonAdmin" href="formulaireRepas.php?id=' . $idRepas . '">Modifier</a>
+                            <a class="boutonAdmin" href="gestionRepas.php?id=' . $idRepas . '#formulaireRepas">Modifier</a>
                             <form action="php/BDD/majDisponibilite.php" method="post">
                                 ' . Securite::champJeton() . '
                                 <input type="hidden" name="idRepas" value="' . $idRepas . '">
@@ -110,7 +111,7 @@ foreach ($repasCarte as $unRepas) {
                                 ' . Securite::champJeton() . '
                                 <input type="hidden" name="idRepas" value="' . $idRepas . '">
                                 <input type="hidden" name="afficheCarte" value="0">
-                                <button type="submit" class="boutonAdmin boutonAdminDanger" aria-label="Masquer ' . $nom . ' de la carte">Masquer</button>
+                                <button type="submit" class="boutonAdmin boutonAdminDanger" aria-label="Retirer ' . $nom . ' de la carte du jour">Retirer</button>
                             </form>
                         </div>';
                 }

@@ -25,5 +25,5 @@ if ($nom === '' || mb_strlen($nom) > 50) {
     }
 }
 
-header("Location: ../../gestionRepas.php#titreAllergenes");
+header("Location: ../../gestionRepas.php");
 exit;

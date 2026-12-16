@@ -972,8 +972,7 @@ a.boutonAdmin {
   color: #6B4A00;
 }
 
-/* liste des fiches repas */
-.listeFiches,
+/* liste des commandes du jour */
 .listeCommandes {
   display: grid;
   grid-template-columns: 1fr;
@@ -983,7 +982,6 @@ a.boutonAdmin {
   list-style: none;
 }
 
-.fiche,
 .commande {
   padding: 14px 16px;
   background: var(--blanc);
@@ -991,103 +989,291 @@ a.boutonAdmin {
   border-radius: var(--arrondi);
 }
 
-.ficheMasquee {
-  background: #FBF7F2;
-  border-style: dashed;
-}
-
-.ficheMasquee .ficheImage {
-  opacity: 0.6;
-}
-
-.ficheHaut {
-  display: flex;
-  gap: 12px;
-}
-
-.ficheImage {
-  flex-shrink: 0;
-  width: 96px;
-  height: 72px;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-.ficheInfos {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.ficheEtats {
+/* EN-TÊTE DES PAGES DU GÉRANT : « Mode administrateur » + Repas · Commandes */
+.enTeteAdminContenu {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
-.fichePrix {
-  font-weight: 800;
+/* le logo du client est centré (margin auto) : ici il reste à gauche, la navigation à droite */
+.enTeteAdminContenu .enTeteLogo {
+  margin: 0;
 }
 
-/* allergènes */
-.listeAllergenesAdmin {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0 16px;
-  padding: 0;
-  list-style: none;
-}
-
-.allergeneAdmin {
+.navAdmin {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 6px 4px 12px;
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  background: var(--blanc);
-  font-size: 14px;
 }
 
-.allergeneNombre {
-  color: var(--texteSecondaire);
-  font-size: 13px;
-}
-
-.boutonSupprimerAllergene {
-  width: 32px;
-  height: 32px;
+.navAdmin a,
+.navAdminDeconnexion {
+  padding: 8px 10px;
   border: none;
-  border-radius: 50%;
-  background: var(--rougeFond);
-  color: var(--rouge);
-  font-size: 18px;
-  font-weight: 700;
+  border-radius: 8px;
+  background: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: inherit;
+  font-size: 15px;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.formulaireAjoutAllergene {
+.navAdmin a[aria-current="page"] {
+  color: var(--blanc);
+  font-weight: 800;
+}
+
+.navAdmin a:hover,
+.navAdminDeconnexion:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--blanc);
+}
+
+.navAdminDeconnexion {
+  font-size: 13px;
+}
+
+/* PAGE GESTION DES REPAS */
+.pageGestion {
+  max-width: 1120px;
+}
+
+.gestionIntro {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.gestionBoutons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-.formulaireAjoutAllergene .champ {
-  flex: 1;
-  min-width: 200px;
+.gestionBoutons a {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 15px;
+  white-space: nowrap;
 }
 
-/* formulaire d'un plat */
-.champFacultatif {
+/* bouton blanc avec contour terracotta (« Voir la carte client », « Choisir une image »...) */
+.boutonContour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: #E7B79F;
+  color: var(--terracotta);
+  text-decoration: none;
+}
+
+.boutonPetit {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 15px;
+}
+
+.boutonCarre {
+  flex-shrink: 0;
+  width: 48px;
+  padding: 0;
+  font-size: 20px;
+}
+
+.gestionColonnes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.colonneDroite {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* cadre blanc d'un bloc (tableau, formulaire, allergènes) */
+.carteGestion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+}
+
+.pageAdmin section + section.carteGestion {
+  margin-top: 0;
+}
+
+.carteGestionTitre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* tableau de tous les repas : il occupe toute la largeur du cadre */
+.carteGestion:has(.tableRepas) {
+  padding: 0;
+  overflow: hidden;
+}
+
+.carteGestion:has(.tableRepas) .carteGestionTitre {
+  padding: 16px 16px 4px;
+}
+
+.tableRepas {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableRepas th {
+  padding: 8px 6px;
+  background: #F6EEE4;
   color: var(--texteSecondaire);
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 700;
+  text-align: left;
 }
 
-.champ textarea {
+.tableRepas th:nth-child(n + 2),
+.tableRepas td:nth-child(n + 2) {
+  text-align: center;
+}
+
+.tableRepas td {
+  padding: 8px 6px;
+  border-top: 1px solid var(--bordure);
+  vertical-align: middle;
+}
+
+.tableRepas td:first-child {
+  width: 100%;
+}
+
+.tableRepas th:first-child,
+.tableRepas td:first-child {
+  padding-left: 12px;
+}
+
+.tableRepas th:last-child,
+.tableRepas td:last-child {
+  padding-right: 12px;
+}
+
+.tableRepas .pastille {
+  white-space: nowrap;
+}
+
+.tableRepasNom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.tableRepasNom:hover strong {
+  text-decoration: underline;
+}
+
+.tableRepasNom > span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.tableImage {
+  flex-shrink: 0;
+  display: block;
+  width: 44px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.tablePrix {
+  color: var(--texteSecondaire);
+  font-size: 13px;
+}
+
+.tableVide {
+  color: var(--texteSecondaire);
+  text-align: center;
+}
+
+/* repas en cours de modification dans le formulaire */
+.ligneEnModification td {
+  background: #FCEBDD;
+}
+
+/* boutons + (mettre à la carte) et − (retirer de la carte) */
+.boutonPlusCarte,
+.boutonMoinsCarte {
+  width: 40px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.boutonPlusCarte {
+  background: var(--terracotta);
+  color: var(--blanc);
+}
+
+.boutonPlusCarte:hover {
+  background: var(--terracottaFonce);
+}
+
+.boutonMoinsCarte {
+  background: var(--rougeFond);
+  color: var(--rouge);
+}
+
+.boutonMoinsCarte:hover {
+  background: #FFE1E6;
+}
+
+.legendeTableau {
+  margin-top: 8px;
+}
+
+/* formulaire « Créer / Modifier un repas » */
+.formulaireRepas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.champsNomPrix {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 10px;
+}
+
+.champsNomPrix input {
+  width: 100%;
+  min-width: 0;
+}
+
+.champ select {
+  width: 100%;
+  min-height: 48px;
   padding: 10px 12px;
   border: 1px solid #CDBBA8;
   border-radius: 10px;
@@ -1095,60 +1281,110 @@ a.boutonAdmin {
   color: var(--texte);
   font-family: inherit;
   font-size: 16px;
-  resize: vertical;
 }
 
-.champ textarea:focus-visible {
+.champ select:focus-visible {
   outline: 3px solid var(--vert);
   outline-offset: 1px;
 }
 
-.champ textarea[aria-invalid="true"] {
-  border: 2px solid var(--rouge);
+/* champ + bouton sur la même ligne (allergène + « + », nom + « Enregistrer ») */
+.champAvecBouton {
+  display: flex;
+  gap: 8px;
 }
 
-.champPrix input {
-  max-width: 140px;
+.champAvecBouton input,
+.champAvecBouton select {
+  flex: 1;
+  min-width: 0;
 }
 
-.champ input[type="file"] {
-  min-height: 0;
-  padding: 10px;
-  border-style: dashed;
+.champPhoto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.champLibelle {
+  font-weight: 700;
+}
+
+/* le vrai champ fichier est caché ; le bouton « Choisir une image » (son label) l'ouvre */
+.champFichierCache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.champPhoto:has(.champFichierCache:focus-visible) .boutonContour {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
 }
 
 .apercuPhoto {
   width: 100%;
-  max-width: 320px;
+  max-width: 240px;
   height: auto;
   aspect-ratio: 4 / 3;
   border-radius: 10px;
   object-fit: cover;
 }
 
-.champGroupe {
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-.champGroupe legend {
-  margin-bottom: 8px;
-  padding: 0;
-  font-weight: 700;
-}
-
-.listeCases {
+/* étiquettes des allergènes choisis : « Poisson × » */
+.listeEtiquettes {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.option input[type="checkbox"] {
-  accent-color: var(--terracotta);
-  width: 18px;
-  height: 18px;
-  margin: 0;
+.etiquetteAllergene {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 2px 2px 12px;
+  border-radius: 8px;
+  background: #FCEBDD;
+  color: var(--terracotta);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.boutonRetirerEtiquette {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boutonRetirerEtiquette:hover {
+  background: #F7D6C0;
+}
+
+.actionsModification {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--bordure);
+}
+
+.separateur {
+  width: 100%;
+  margin: 4px 0;
+  border: none;
+  border-top: 1px solid var(--bordure);
 }
 
 /* commandes du jour */
@@ -1233,7 +1469,6 @@ a.boutonAdmin {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .listeFiches,
   .listeCommandes {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1260,6 +1495,39 @@ a.boutonAdmin {
 
   .listeRepas {
     grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* gestion des repas : tableau à gauche, formulaire et allergènes à droite (maquette) */
+  .gestionIntro {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .gestionBoutons {
+    display: flex;
+  }
+
+  .tableRepasNom {
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .tableImage {
+    width: 52px;
+    height: 40px;
+  }
+
+  .tableRepas th,
+  .tableRepas td {
+    padding: 8px 12px;
+  }
+
+  .gestionColonnes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
     gap: 24px;
   }
 

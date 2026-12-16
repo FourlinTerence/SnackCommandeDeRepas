@@ -1,5 +1,5 @@
 <?php
-// Script d'action du formulaire « Ajouter un plat » / « Modifier un plat » (formulaireRepas.php)
+// Script d'action du formulaire « Créer un repas » / « Modifier » (gestionRepas.php)
 // Un seul script pour les deux cas, car les contrôles sont identiques :
 //   - sans idRepas : insertionRepas()
 //   - avec idRepas : maj_Repas()
@@ -28,14 +28,13 @@ if ($idRepas) {
         exit;
     }
 }
-$pageFormulaire = "../../formulaireRepas.php" . ($idRepas ? "?id=" . $idRepas : "");
+$pageFormulaire = "../../gestionRepas.php" . ($idRepas ? "?id=" . $idRepas : "") . "#formulaireRepas";
 
 // étape 2 : récupération des champs
 $nom = trim((string) ($_POST['nom'] ?? ''));
 $description = trim((string) ($_POST['description'] ?? ''));
 $prixSaisi = trim((string) ($_POST['prix'] ?? ''));
 $optionsSaisies = (string) ($_POST['options'] ?? '');
-$afficheCarte = ($_POST['afficheCarte'] ?? '') === '1';
 
 // allergènes cochés : on ne garde que des ID qui existent vraiment dans la table
 $idAllergenesExistants = array_map('intval', array_column($gestionAllergenes->selectAllergenes(), 'ID_Allergene'));
@@ -67,9 +66,9 @@ if (!preg_match('/^[0-9]{1,3}(\.[0-9]{1,2})?$/', $prix)) {
     $erreurs['prix'] = "Prix invalide. Exemple : 9,50";
 }
 
-// options : une par ligne, sans lignes vides ni doublons, 6 au maximum, 60 caractères chacune
+// options : séparées par des virgules (ou une par ligne), sans vides ni doublons, 6 au maximum, 60 caractères chacune
 $options = [];
-foreach (preg_split('/\R/', $optionsSaisies) as $uneOption) {
+foreach (preg_split('/[,\r\n]+/', $optionsSaisies) as $uneOption) {
     $uneOption = trim($uneOption);
     if ($uneOption !== '' && !in_array($uneOption, $options, true)) {
         $options[] = $uneOption;
@@ -86,7 +85,7 @@ if (count($options) > 6) {
 }
 
 // étape 4 : la photo (facultative)
-// script/JS/formulaireRepas.js la réduit avant l'envoi, mais on revérifie tout ici :
+// script/JS/gestionRepas.js la réduit avant l'envoi, mais on revérifie tout ici :
 // le navigateur peut envoyer n'importe quel fichier.
 $photo = $_FILES['photo'] ?? null;
 $extensionPhoto = null;
@@ -117,7 +116,6 @@ if (!empty($erreurs)) {
             'prix' => $prixSaisi,
             'allergenes' => $allergenes,
             'options' => $optionsSaisies,
-            'afficheCarte' => $afficheCarte,
         ],
     ];
     header("Location: " . $pageFormulaire);
@@ -149,8 +147,8 @@ if ($repasActuel) {
     }
     $message = "« " . $nom . " » a été modifié.";
 } else {
-    $reussi = $gestionRepas->insertionRepas($nom, $description, $prix, $cheminPhoto, $allergenes, $options, $afficheCarte) !== false;
-    $message = "« " . $nom . " » a été ajouté" . ($afficheCarte ? " à la carte du jour." : ". Il est masqué : mettez-le à la carte quand vous le cuisinez.");
+    $reussi = $gestionRepas->insertionRepas($nom, $description, $prix, $cheminPhoto, $allergenes, $options) !== false;
+    $message = "« " . $nom . " » a été enregistré. Appuyez sur + dans le tableau pour le mettre à la carte du jour.";
 }
 
 if (!$reussi) {

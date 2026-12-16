@@ -10,8 +10,9 @@ Securite::exigerAdmin();
 
 $idAllergene = filter_var($_POST['idAllergene'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 if ($idAllergene === false) {
-    http_response_code(400);
-    exit("Demande invalide.");
+    Securite::messageAdmin('erreur', "Choisissez l'allergène à supprimer.");
+    header("Location: ../../gestionRepas.php");
+    exit;
 }
 
 $connexion = new MaConnexion();
@@ -22,5 +23,5 @@ if ((new GestionAllergenes($connexion))->deleteAllergene($idAllergene)) {
     Securite::messageAdmin('erreur', "Cet allergène est utilisé par un repas : retirez-le d'abord du repas.");
 }
 
-header("Location: ../../gestionRepas.php#titreAllergenes");
+header("Location: ../../gestionRepas.php");
 exit;

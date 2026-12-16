@@ -55,9 +55,8 @@ foreach ($commandes as $uneCommande) {
 
 <body>
 
-    <?php include "module/moduleEnTete.php" ?>
     <?php $pageAdmin = 'commandes';
-    include "module/moduleBarreAdmin.php" ?>
+    include "module/moduleEnTeteAdmin.php" ?>
 
     <!-- data-dernier-id : plus grand numéro de commande affiché, pour détecter les nouvelles -->
     <main class="pageAdmin" id="pageCommandes" data-dernier-id="<?php echo $compteur['dernierId'] ?>">
@@ -66,7 +65,8 @@ foreach ($commandes as $uneCommande) {
             <h1 class="panierTitre">Commandes du jour</h1>
             <button type="button" class="boutonAdmin" id="boutonSon" aria-pressed="false">🔔 Activer le son</button>
         </div>
-        <p class="formulaireAide"><?php echo dateDuJour() ?> · La liste se met à jour toute seule chaque minute.</p>
+        <p class="formulaireAide"><?php echo ucfirst(dateDuJour()) ?> · <span id="compteurCommandes">
+            <?php echo $compteur['nombre'] ?></span> commande(s) reçue(s) · mise à jour automatique chaque minute.</p>
 
         <?php echo Securite::afficherMessageAdmin() ?>
 

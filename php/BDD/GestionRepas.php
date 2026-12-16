@@ -110,14 +110,14 @@ class GestionRepas
     // Gestion des fiches repas (mode administrateur)
     // ------------------------------------------------------------
 
-    // Fonction qui sélectionne tous les repas (à la carte d'abord, puis par nom)
-    // pour la page « Gérer les repas » : le gérant y retrouve aussi les repas masqués
+    // Fonction qui sélectionne tous les repas, par ordre alphabétique, pour le tableau de
+    // « Gestion des repas » : le gérant y retrouve aussi les repas retirés de la carte
     public function selectTousLesRepas()
     {
         try {
             $requete = "SELECT ID_Repas, Nom_Repas, Description, Prix, Image, Disponible, Affiche_Carte
                 FROM repas
-                ORDER BY Affiche_Carte DESC, Nom_Repas";
+                ORDER BY Nom_Repas";
 
             $resultat = $this->connexionPDO->query($requete);
             return $resultat->fetchAll();

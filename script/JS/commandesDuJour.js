@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const donnees = await reponse.json();
             const dernierIdAffiche = Number(page.dataset.dernierId);
 
-            // compteur de la barre admin, toujours à jour
+            // nombre de commandes reçues (sous le titre), toujours à jour
             document.getElementById("compteurCommandes").textContent = donnees.nombre;
 
             if (donnees.dernierId > dernierIdAffiche) {
