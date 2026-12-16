@@ -1,2 +1,5 @@
 .agent/
 .agents/
+
+# Outils Claude pour manipuler Figma (plugin local, non livré avec le site)
+figma-plugin/
