@@ -270,7 +270,7 @@ a.boutonCarte {
 
 /* retour sur un repas (index.php#repas-2) : place pour la barre admin collée en haut */
 .carteRepas {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 16px;
 }
 
 /* La carte d'un repas disponible s'ouvre au clic */
@@ -806,9 +806,9 @@ a.boutonCarte {
 }
 
 /* MODE ADMINISTRATEUR : couleur ambre, bien distincte de la page client */
+/* sur téléphone la barre défile avec la page (elle prendrait trop de place) ;
+   elle reste collée en haut sur ordinateur (voir media query ORDINATEUR) */
 .barreAdmin {
-  position: sticky;
-  top: 0;
   z-index: 15;
   background: #FFF1C9;
   border-bottom: 2px solid #E0A526;
@@ -849,7 +849,7 @@ a.boutonCarte {
 
 .boutonAdmin {
   min-height: 40px;
-  padding: 8px 14px;
+  padding: 6px 12px;
   border: 1px solid #E0A526;
   border-radius: 10px;
   background: #FFF8E3;
@@ -874,6 +874,352 @@ a.boutonCarte {
   background: #FFE1E6;
 }
 
+/* liens de la barre admin (Carte, Commandes du jour, + Ajouter un plat...) */
+.barreAdminLiens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+a.boutonAdmin {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.boutonAdmin[aria-current="page"] {
+  background: #6B4A00;
+  border-color: #6B4A00;
+  color: #FFF8E3;
+}
+
+.boutonAdminPrincipal {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--blanc);
+}
+
+.boutonAdminPrincipal:hover {
+  background: var(--terracottaFonce);
+}
+
+/* PAGES DU GÉRANT (gérer les repas, formulaire, commandes) */
+.pageAdmin {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+.pageFormulaire {
+  max-width: 640px;
+}
+
+.pageAdmin section + section {
+  margin-top: 32px;
+}
+
+.titreAvecBouton {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.titreAvecBouton .panierTitre {
+  margin-bottom: 0;
+}
+
+.alerteSucces {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--vert);
+  border-radius: 8px;
+  background: var(--vertClair);
+  color: var(--vert);
+  font-weight: 600;
+}
+
+/* pastilles d'état : À la carte, Masqué, Indisponible, Retirée... */
+.pastille {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pastilleVerte {
+  background: var(--vertClair);
+  color: var(--vert);
+}
+
+.pastilleGrise {
+  background: #EEE7DF;
+  color: var(--texteSecondaire);
+}
+
+.pastilleRouge {
+  background: var(--rougeFond);
+  color: var(--rouge);
+}
+
+.pastilleOrange {
+  background: #FFF1C9;
+  color: #6B4A00;
+}
+
+/* liste des fiches repas */
+.listeFiches,
+.listeCommandes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fiche,
+.commande {
+  padding: 14px 16px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+}
+
+.ficheMasquee {
+  background: #FBF7F2;
+  border-style: dashed;
+}
+
+.ficheMasquee .ficheImage {
+  opacity: 0.6;
+}
+
+.ficheHaut {
+  display: flex;
+  gap: 12px;
+}
+
+.ficheImage {
+  flex-shrink: 0;
+  width: 96px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.ficheInfos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ficheEtats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.fichePrix {
+  font-weight: 800;
+}
+
+/* allergènes */
+.listeAllergenesAdmin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.allergeneAdmin {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--blanc);
+  font-size: 14px;
+}
+
+.allergeneNombre {
+  color: var(--texteSecondaire);
+  font-size: 13px;
+}
+
+.boutonSupprimerAllergene {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--rougeFond);
+  color: var(--rouge);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.formulaireAjoutAllergene {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.formulaireAjoutAllergene .champ {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* formulaire d'un plat */
+.champFacultatif {
+  color: var(--texteSecondaire);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.champ textarea {
+  padding: 10px 12px;
+  border: 1px solid #CDBBA8;
+  border-radius: 10px;
+  background: var(--blanc);
+  color: var(--texte);
+  font-family: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.champ textarea:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 1px;
+}
+
+.champ textarea[aria-invalid="true"] {
+  border: 2px solid var(--rouge);
+}
+
+.champPrix input {
+  max-width: 140px;
+}
+
+.champ input[type="file"] {
+  min-height: 0;
+  padding: 10px;
+  border-style: dashed;
+}
+
+.apercuPhoto {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.champGroupe {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.champGroupe legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.listeCases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option input[type="checkbox"] {
+  accent-color: var(--terracotta);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+/* commandes du jour */
+.alerteNouvelle {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--terracotta);
+  color: var(--blanc);
+  font-weight: 700;
+}
+
+.commandeHaut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.commandeNumero {
+  color: var(--texteSecondaire);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.commandeClient {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0;
+  font-size: 17px;
+}
+
+.commandeClient a {
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.commandePlats {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.commandeTotal {
+  margin-top: 6px;
+}
+
+/* commande déjà retirée : plus discrète, le gérant voit d'abord ce qui reste à faire */
+.commande-retiree {
+  opacity: 0.6;
+}
+
+.commande-non_retiree {
+  border-color: var(--rouge);
+}
+
+.commandeNouvelle {
+  border: 2px solid var(--terracotta);
+  box-shadow: 0 0 0 4px #FCEBDD;
+}
+
+.zoneDanger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px dashed var(--rouge);
+  border-radius: var(--arrondi);
+}
+
 /* en mode admin, un plat indisponible garde des boutons lisibles (pas grisés) */
 .carteRepasIndisponible .actionsAdmin {
   opacity: 1;
@@ -884,6 +1230,11 @@ a.boutonCarte {
    ============================================================ */
 @media screen and (min-width: 600px) {
   .listeRepas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .listeFiches,
+  .listeCommandes {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -910,5 +1261,15 @@ a.boutonCarte {
   .listeRepas {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+  }
+
+  /* barre admin collée en haut pendant le défilement */
+  .barreAdmin {
+    position: sticky;
+    top: 0;
+  }
+
+  .carteRepas {
+    scroll-margin-top: 80px;
   }
 }

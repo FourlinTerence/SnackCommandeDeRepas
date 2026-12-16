@@ -58,19 +58,8 @@ foreach ($repasCarte as $unRepas) {
     <?php
     // Bandeau du mode administrateur (jamais envoyé aux clients)
     if ($estAdmin) {
-        echo '
-    <section class="barreAdmin" aria-label="Mode administrateur">
-        <div class="barreAdminContenu">
-            <p class="barreAdminStatut">
-                <strong>Mode administrateur</strong>
-                <span>Connecté : M. Payet</span>
-            </p>
-            <form action="php/BDD/deconnexionAdmin.php" method="post">
-                ' . Securite::champJeton() . '
-                <button type="submit" class="boutonAdmin">Se déconnecter</button>
-            </form>
-        </div>
-    </section>';
+        $pageAdmin = 'carte';
+        include "module/moduleBarreAdmin.php";
     }
     ?>
 
@@ -110,6 +99,7 @@ foreach ($repasCarte as $unRepas) {
                     $idRepas = (int) $unRepas['ID_Repas'];
                     $actionsAdmin = '
                         <div class="actionsAdmin">
+                            <a class="boutonAdmin" href="formulaireRepas.php?id=' . $idRepas . '">Modifier</a>
                             <form action="php/BDD/majDisponibilite.php" method="post">
                                 ' . Securite::champJeton() . '
                                 <input type="hidden" name="idRepas" value="' . $idRepas . '">

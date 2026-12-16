@@ -174,6 +174,102 @@ class GestionCommandes
         }
     }
 
+    // ------------------------------------------------------------
+    // Commandes du jour (mode administrateur)
+    // ------------------------------------------------------------
+
+    // Fonction qui sélectionne les commandes du jour, avec leurs plats
+    // Retour : tableau de commandes, chacune avec une clé 'Lignes' (tableau des plats)
+    // Ordre : midi puis soir, et dans chaque créneau de la plus ancienne à la plus récente
+    // (le gérant prépare dans l'ordre d'arrivée).
+    public function selectCommandesDuJour()
+    {
+        try {
+            $requete = "SELECT ID_Commande, Nom_Client, Prenom_Client, Telephone, Creneau, Statut, Total, Date_Commande
+                FROM commande
+                WHERE Date_Commande >= CURDATE()
+                ORDER BY Creneau, Date_Commande";
+
+            $commandes = $this->connexionPDO->query($requete)->fetchAll();
+
+            // les plats de chaque commande
+            foreach ($commandes as $index => $uneCommande) {
+                $commandes[$index]['Lignes'] = $this->selectLignes_Commande($uneCommande['ID_Commande']);
+            }
+            return $commandes;
+
+        } catch (PDOException $e) {
+            error_log("selectCommandesDuJour : " . $e->getMessage());
+            return [];
+        }
+    }
+
+    // Fonction qui donne le nombre de commandes du jour et le plus grand numéro
+    // (utilisée par la barre admin et par la page « Commandes du jour » pour
+    // détecter l'arrivée d'une nouvelle commande)
+    public function compterCommandesDuJour()
+    {
+        try {
+            $requete = "SELECT COUNT(*) AS Nombre, COALESCE(MAX(ID_Commande), 0) AS Dernier_ID
+                FROM commande WHERE Date_Commande >= CURDATE()";
+
+            $resultat = $this->connexionPDO->query($requete)->fetch();
+            return ['nombre' => (int) $resultat['Nombre'], 'dernierId' => (int) $resultat['Dernier_ID']];
+
+        } catch (PDOException $e) {
+            error_log("compterCommandesDuJour : " . $e->getMessage());
+            return ['nombre' => 0, 'dernierId' => 0];
+        }
+    }
+
+    // Fonction qui change le statut d'une commande : 'a_preparer', 'retiree' ou 'non_retiree'
+    public function maj_Statut($idCommande, $statut)
+    {
+        try {
+            $requete = "UPDATE commande SET Statut = ? WHERE ID_Commande = ?";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, $statut);
+            $requete_preparee->bindValue(2, $idCommande, PDO::PARAM_INT);
+            $requete_preparee->execute();
+            return true;
+
+        } catch (PDOException $e) {
+            error_log("maj_Statut : " . $e->getMessage());
+            return false;
+        }
+    }
+
+    // Fonction qui supprime une commande (ses lignes partent en cascade)
+    public function deleteCommande($idCommande)
+    {
+        try {
+            $requete = "DELETE FROM commande WHERE ID_Commande = ?";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, $idCommande, PDO::PARAM_INT);
+            $requete_preparee->execute();
+            return true;
+
+        } catch (PDOException $e) {
+            error_log("deleteCommande : " . $e->getMessage());
+            return false;
+        }
+    }
+
+    // Fonction qui supprime TOUTES les commandes (bouton « Tout supprimer », CA-14)
+    // Retour : le nombre de commandes supprimées
+    public function deleteToutesLesCommandes()
+    {
+        try {
+            return $this->connexionPDO->exec("DELETE FROM commande");
+
+        } catch (PDOException $e) {
+            error_log("deleteToutesLesCommandes : " . $e->getMessage());
+            return 0;
+        }
+    }
+
     // annule la transaction en cours, s'il y en a une
     private function annulerTransaction()
     {

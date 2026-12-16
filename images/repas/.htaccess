@@ -1,0 +1,6 @@
+# Dossier des photos envoyées par le gérant : aucun script ne doit pouvoir s'y exécuter,
+# même si un fichier .php arrivait ici par erreur.
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

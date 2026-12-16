@@ -22,5 +22,10 @@ $connexion = new MaConnexion();
 $gestionRepas = new GestionRepas($connexion);
 $gestionRepas->maj_AfficheCarte($idRepas, $afficheCarte === '1');
 
-header("Location: ../../index.php");
+// retour sur la page d'où vient le clic : la carte, ou « Gérer les repas » (retour=gestion)
+if (($_POST['retour'] ?? '') === 'gestion') {
+    header("Location: ../../gestionRepas.php");
+} else {
+    header("Location: ../../index.php#repas-" . $idRepas);
+}
 exit;

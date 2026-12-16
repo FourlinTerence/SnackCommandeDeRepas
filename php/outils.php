@@ -25,3 +25,18 @@ function formatTelephone($telephone)
     }
     return $telephone;
 }
+
+// Dossier des photos de repas (envoyées par le gérant)
+const DOSSIER_PHOTOS = 'images/repas/';
+
+// Fonction qui efface le fichier d'une photo de repas
+// Sécurité : on n'efface QUE des fichiers du dossier images/repas/ (jamais un chemin
+// du type « ../php/BDD/config.php » qui serait arrivé dans la base par erreur).
+function supprimerFichierPhoto($chemin)
+{
+    if (!is_string($chemin) || !preg_match('#^images/repas/[A-Za-z0-9._-]+\.(webp|jpe?g|png)$#', $chemin)) {
+        return false;
+    }
+    $fichier = dirname(__DIR__) . '/' . $chemin;
+    return is_file($fichier) && unlink($fichier);
+}

@@ -100,6 +100,37 @@ class Securite
         }
     }
 
+    // Fonction à mettre en haut de chaque PAGE réservée au gérant (gestionRepas.php...) :
+    // sans session administrateur, renvoie vers la carte avec la fenêtre de connexion
+    public static function exigerPageAdmin()
+    {
+        if (!self::estAdmin()) {
+            header("Location: index.php?connexion=1");
+            exit;
+        }
+    }
+
+    // Fonction qui garde un message pour la prochaine page du gérant (« Repas enregistré »...)
+    //   $type : 'succes' ou 'erreur'
+    public static function messageAdmin($type, $texte)
+    {
+        $_SESSION['messageAdmin'] = ['type' => $type, 'texte' => $texte];
+    }
+
+    // Fonction qui écrit le message gardé (une seule fois) ; rien s'il n'y en a pas
+    public static function afficherMessageAdmin()
+    {
+        $message = $_SESSION['messageAdmin'] ?? null;
+        unset($_SESSION['messageAdmin']);
+
+        if (!$message) {
+            return '';
+        }
+        $classe = $message['type'] === 'succes' ? 'alerteSucces' : 'alerteErreur';
+        $role = $message['type'] === 'succes' ? 'status' : 'alert';
+        return '<p class="' . $classe . '" role="' . $role . '">' . self::echapper($message['texte']) . '</p>';
+    }
+
     // Fonction à utiliser pour TOUT texte venant de la base ou du client affiché dans la page
     public static function echapper($texte)
     {

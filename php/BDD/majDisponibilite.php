@@ -21,6 +21,10 @@ $connexion = new MaConnexion();
 $gestionRepas = new GestionRepas($connexion);
 $gestionRepas->maj_Disponibilite($idRepas, $disponible === '1');
 
-// retour sur la carte, au niveau du repas modifié
-header("Location: ../../index.php#repas-" . $idRepas);
+// retour sur la page d'où vient le clic : la carte, ou « Gérer les repas » (retour=gestion)
+if (($_POST['retour'] ?? '') === 'gestion') {
+    header("Location: ../../gestionRepas.php");
+} else {
+    header("Location: ../../index.php#repas-" . $idRepas);
+}
 exit;
