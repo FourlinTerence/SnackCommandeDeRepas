@@ -3,3 +3,6 @@
 
 # Outils Claude pour manipuler Figma (plugin local, non livré avec le site)
 figma-plugin/
+
+# Identifiants de la base (modèle : php/BDD/config.exemple.php)
+php/BDD/config.php
