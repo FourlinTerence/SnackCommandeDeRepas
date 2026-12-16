@@ -1,0 +1,280 @@
+/* ============================================================
+   Snack Ti Payet — feuille de style
+   Mobile d'abord : les règles de base sont pour le téléphone,
+   les media queries à la fin élargissent pour tablette et ordinateur.
+   Pas de police externe : polices du système (chargement rapide).
+   ============================================================ */
+
+/* COULEURS ET VALEURS COMMUNES */
+:root {
+  --vert: #1F4D3A;
+  --vertClair: #E3F3EA;
+  --terracotta: #C2501F;
+  --terracottaFonce: #A3431A;
+  --creme: #FFF8F0;
+  --blanc: #FFFFFF;
+  --texte: #2B1A12;
+  --texteSecondaire: #6E5646;
+  --bordure: #E9DCCD;
+  --rougeFond: #FFF2F4;
+  --rouge: #9B2637;
+
+  --arrondi: 14px;
+  --ombre: 0 2px 10px rgba(43, 26, 18, 0.08);
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* BASE */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--creme);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* EN-TÊTE */
+.enTete {
+  background: var(--vert);
+  color: var(--blanc);
+  padding: 14px 16px;
+}
+
+.enTeteLogo {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.enTeteNom {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.enTeteSousTitre {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* PAGE CARTE DU JOUR */
+.pageCarte {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+.carteIntro {
+  margin-bottom: 20px;
+}
+
+.carteDate {
+  color: var(--terracotta);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.carteTitre {
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 4px 0 8px;
+}
+
+.carteHoraires {
+  color: var(--texteSecondaire);
+  font-size: 15px;
+}
+
+.carteVide {
+  background: var(--blanc);
+  border: 1px dashed var(--bordure);
+  border-radius: var(--arrondi);
+  padding: 24px;
+  text-align: center;
+  color: var(--texteSecondaire);
+}
+
+/* LISTE DES REPAS : une colonne sur téléphone */
+.listeRepas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* CARTE D'UN REPAS */
+.carteRepas {
+  display: flex;
+  flex-direction: column;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+  box-shadow: var(--ombre);
+  overflow: hidden;
+}
+
+.carteRepasImageContainer {
+  position: relative;
+}
+
+.carteRepasImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.carteRepasSansImage {
+  background: var(--bordure);
+}
+
+.carteRepasContenu {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.carteRepasNom {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.carteRepasDescription {
+  color: var(--texteSecondaire);
+  font-size: 15px;
+  flex: 1;
+}
+
+.carteRepasBas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.carteRepasPrix {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* BOUTONS */
+.boutonCarte {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--terracotta);
+  color: var(--blanc);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boutonCarte:hover {
+  background: var(--terracottaFonce);
+}
+
+.boutonCarte:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
+.boutonCarte:disabled {
+  background: var(--bordure);
+  color: var(--texteSecondaire);
+  cursor: not-allowed;
+}
+
+/* REPAS INDISPONIBLE : reste visible, mais grisé et bloqué */
+.carteRepasIndisponible .carteRepasImage {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.carteRepasIndisponible .carteRepasNom,
+.carteRepasIndisponible .carteRepasPrix {
+  color: var(--texteSecondaire);
+}
+
+.badgeIndisponible {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--rougeFond);
+  color: var(--rouge);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* PIED DE PAGE */
+.piedDePage {
+  padding: 20px 16px;
+  border-top: 1px solid var(--bordure);
+  text-align: center;
+  color: var(--texteSecondaire);
+  font-size: 14px;
+}
+
+/* ============================================================
+   TABLETTE
+   ============================================================ */
+@media screen and (min-width: 600px) {
+  .listeRepas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   ORDINATEUR
+   ============================================================ */
+@media screen and (min-width: 960px) {
+  .pageCarte {
+    padding: 32px 24px 48px;
+  }
+
+  .carteTitre {
+    font-size: 40px;
+  }
+
+  .listeRepas {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
