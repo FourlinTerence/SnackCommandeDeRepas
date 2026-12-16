@@ -1,0 +1,51 @@
+# ============================================================
+# Règles de sécurité du serveur (Apache : XAMPP en local, InfinityFree en ligne)
+# Ce fichier s'applique à tout le site. Il ne change rien à l'affichage.
+# ============================================================
+
+# --- 1. Pas de liste des fichiers quand on ouvre un dossier (ex. /images/)
+Options -Indexes
+
+# --- 2. Fichiers qui ne doivent JAMAIS être téléchargeables
+# Ils restent utilisables par PHP (include / require), mais une adresse tapée
+# dans le navigateur répond « page introuvable » (404).
+#   - .git, docs, maquettes, outils Figma : fichiers de travail
+#   - script/SQL : le script de la base contient le mot de passe provisoire
+#   - module : morceaux de page, ils ne fonctionnent pas seuls
+#   - config.php et les classes : identifiants de la base et code interne
+RedirectMatch 404 (?i)/(\.git|\.agents?|docs|figma-plugin|script/SQL|module)(/|$)
+RedirectMatch 404 (?i)/php/(Securite|Creneau|outils)\.php$
+RedirectMatch 404 (?i)/php/BDD/(config[^/]*|connexionbdd|Gestion[a-z]+)\.php$
+RedirectMatch 404 (?i)\.(sql|md|bak|log|ini)$
+
+# --- 3. En-têtes de sécurité envoyés au navigateur
+<IfModule mod_headers.c>
+    # le navigateur ne « devine » pas le type d'un fichier (une image reste une image)
+    Header always set X-Content-Type-Options "nosniff"
+
+    # le site ne peut pas être affiché dans un cadre (iframe) d'un autre site :
+    # empêche de piéger le gérant pour qu'il clique sans le savoir sur « Tout supprimer »
+    Header always set X-Frame-Options "DENY"
+
+    # l'adresse des pages n'est pas transmise aux autres sites
+    Header always set Referrer-Policy "same-origin"
+
+    # le site n'a pas besoin de la caméra, du micro ni de la position
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    # Content-Security-Policy : le navigateur n'exécute que les fichiers du site
+    # (script/JS/*.js, css/style.css). Du JavaScript glissé dans une page par un
+    # pirate serait refusé. blob: sert à l'aperçu de la photo d'un repas.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+    # pas de publicité sur la version de PHP du serveur
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+# --- 4. HTTPS obligatoire (À ACTIVER EN LIGNE, une fois le certificat SSL installé
+# dans le panneau InfinityFree). Enlever le « # » devant les 3 lignes suivantes.
+# Ne pas activer en local : XAMPP fonctionne en http://localhost.
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

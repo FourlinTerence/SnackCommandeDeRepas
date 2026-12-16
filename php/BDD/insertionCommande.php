@@ -35,6 +35,12 @@ if (!Securite::verifierJeton($_POST['jeton'] ?? '')) {
     retourPanier(['general' => "La page a expiré. Merci de valider à nouveau votre commande."], $valeurs);
 }
 
+// étape 2 bis : champ piège « siteWeb ». Il est invisible pour les clients (panier.php) :
+// seuls les robots qui remplissent tous les champs le complètent.
+if (trim((string) ($_POST['siteWeb'] ?? '')) !== '') {
+    retourPanier(['general' => "Votre commande n'a pas pu être envoyée. Merci de réessayer."], $valeurs);
+}
+
 // étape 3 : créneau ouvert (CA-08)
 $creneau = Creneau::creneauActuel();
 if ($creneau === null) {
@@ -100,6 +106,12 @@ if (!empty($erreurs)) {
 // étape 7 : enregistrement (prix relus dans la base, transaction)
 $connexion = new MaConnexion();
 $gestionCommandes = new GestionCommandes($connexion);
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'inconnue';
+
+// limite anti-abus : trop de commandes envoyées récemment depuis cette adresse
+if ($gestionCommandes->compterEnvois($ip, GestionCommandes::DUREE_LIMITE_MINUTES) >= GestionCommandes::ENVOIS_MAX) {
+    retourPanier(['general' => "Trop de commandes envoyées en peu de temps. Merci de réessayer dans quelques minutes ou d'appeler le snack."], $valeurs);
+}
 
 $resultat = $gestionCommandes->insertionCommande($nom, $prenom, $telephoneNettoye, $creneau, $lignes);
 
@@ -107,6 +119,8 @@ $resultat = $gestionCommandes->insertionCommande($nom, $prenom, $telephoneNettoy
 if (!is_int($resultat)) {
     retourPanier(['general' => $resultat], $valeurs);
 }
+
+$gestionCommandes->insertionEnvoi($ip);
 
 // étape 8 : ménage RGPD, les commandes de plus de 30 jours sont supprimées
 $gestionCommandes->deleteCommandesAnciennes(30);

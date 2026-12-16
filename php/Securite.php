@@ -15,6 +15,10 @@ class Securite
         // sinon il ne marcherait pas sur XAMPP (http://localhost)
         $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 
+        // mode strict : PHP refuse un identifiant de session inventé par un visiteur
+        // (empêche d'imposer à quelqu'un une session préparée à l'avance)
+        ini_set('session.use_strict_mode', '1');
+
         session_name('SnackTiPayet');
         session_set_cookie_params([
             'lifetime' => 0,          // supprimé à la fermeture du navigateur

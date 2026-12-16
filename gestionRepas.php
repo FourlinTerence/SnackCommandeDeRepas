@@ -344,6 +344,29 @@ function etiquetteAllergene($id, $nom)
                     <p class="formulaireAide">La suppression est bloquée si l'allergène est utilisé dans un repas.</p>
                 </section>
 
+                <!-- Partie mot de passe du gérant -->
+
+                <section class="carteGestion" aria-labelledby="titreMotDePasse">
+                    <h2 class="formulaireTitre" id="titreMotDePasse">Mot de passe du gérant</h2>
+                    <p class="formulaireAide">Au moins 10 caractères. Une phrase facile à retenir fait un bon mot de passe, ex. « Cari-camarons-le-vendredi ».</p>
+                    <form class="formulaireRepas" action="php/BDD/majMotDePasse.php" method="post">
+                        <?php echo Securite::champJeton() ?>
+                        <div class="champ">
+                            <label for="motDePasseActuel">Mot de passe actuel</label>
+                            <input type="password" id="motDePasseActuel" name="motDePasseActuel" autocomplete="current-password" required>
+                        </div>
+                        <div class="champ">
+                            <label for="nouveauMotDePasse">Nouveau mot de passe</label>
+                            <input type="password" id="nouveauMotDePasse" name="nouveauMotDePasse" autocomplete="new-password" minlength="10" maxlength="72" required>
+                        </div>
+                        <div class="champ">
+                            <label for="confirmationMotDePasse">Nouveau mot de passe (encore une fois)</label>
+                            <input type="password" id="confirmationMotDePasse" name="confirmationMotDePasse" autocomplete="new-password" minlength="10" maxlength="72" required>
+                        </div>
+                        <button type="submit" class="boutonSecondaire boutonContour">Changer le mot de passe</button>
+                    </form>
+                </section>
+
             </div>
         </div>
 

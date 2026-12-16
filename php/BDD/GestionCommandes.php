@@ -3,6 +3,12 @@ require_once __DIR__ . '/connexionbdd.php';
 
 class GestionCommandes
 {
+    // Limite anti-abus : 6 commandes en 15 minutes au maximum par adresse IP
+    // (largement assez pour une famille ou des collègues sur le même réseau,
+    // mais empêche un robot ou un plaisantin d'envoyer des dizaines de fausses commandes)
+    const ENVOIS_MAX = 6;
+    const DUREE_LIMITE_MINUTES = 15;
+
     private $connexionPDO;
 
     // la classe utilise la connexion déjà ouverte par la page
@@ -153,6 +159,45 @@ class GestionCommandes
         } catch (PDOException $e) {
             error_log("selectLignes_Commande : " . $e->getMessage());
             return [];
+        }
+    }
+
+    // Fonction qui note l'envoi d'une commande par une adresse IP (limite anti-abus)
+    public function insertionEnvoi($ip)
+    {
+        try {
+            // ménage : les envois de plus d'un jour ne servent plus
+            $this->connexionPDO->exec("DELETE FROM envoi_commande WHERE Date_Envoi < NOW() - INTERVAL 1 DAY");
+
+            $requete = "INSERT INTO envoi_commande (Adresse_IP) VALUES (?)";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, $ip);
+            $requete_preparee->execute();
+
+        } catch (PDOException $e) {
+            error_log("insertionEnvoi : " . $e->getMessage());
+        }
+    }
+
+    // Fonction qui compte les commandes envoyées par une adresse IP depuis $minutes minutes
+    public function compterEnvois($ip, $minutes)
+    {
+        try {
+            $requete = "SELECT COUNT(*) FROM envoi_commande
+                WHERE Adresse_IP = ? AND Date_Envoi > NOW() - INTERVAL ? MINUTE";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, $ip);
+            $requete_preparee->bindValue(2, $minutes, PDO::PARAM_INT);
+            $requete_preparee->execute();
+            return (int) $requete_preparee->fetchColumn();
+
+        } catch (PDOException $e) {
+            // en cas de souci technique on laisse passer : mieux vaut une commande de trop
+            // qu'un client bloqué
+            error_log("compterEnvois : " . $e->getMessage());
+            return 0;
         }
     }
 

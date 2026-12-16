@@ -1,6 +1,12 @@
 <?php
 require_once __DIR__ . '/config.php';
 
+// En ligne (MODE_DEVELOPPEMENT à false) : les erreurs PHP sont écrites dans le journal
+// du serveur mais jamais affichées. Un message d'erreur montre des chemins de fichiers
+// ou des requêtes SQL, utiles à un pirate.
+ini_set('display_errors', MODE_DEVELOPPEMENT ? '1' : '0');
+ini_set('log_errors', '1');
+
 date_default_timezone_set(FUSEAU_HORAIRE);
 
 class MaConnexion

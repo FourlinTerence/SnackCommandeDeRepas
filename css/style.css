@@ -1541,3 +1541,12 @@ a.boutonAdmin {
     scroll-margin-top: 80px;
   }
 }
+
+/* champ piège anti-robot du formulaire de commande : hors de l'écran */
+.champPiege {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

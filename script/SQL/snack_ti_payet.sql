@@ -23,6 +23,7 @@ DROP TABLE IF EXISTS `allergene`;
 DROP TABLE IF EXISTS `repas`;
 DROP TABLE IF EXISTS `administrateur`;
 DROP TABLE IF EXISTS `tentative_connexion`;
+DROP TABLE IF EXISTS `envoi_commande`;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -128,6 +129,19 @@ CREATE TABLE `administrateur` (
   `Mot_De_Passe` varchar(255) NOT NULL,
   PRIMARY KEY (`ID_Administrateur`),
   UNIQUE KEY `Identifiant` (`Identifiant`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- ------------------------------------------------------------
+-- Commandes envoyées par adresse IP, pour limiter les abus
+-- (6 commandes en 15 minutes au maximum ; effacées après un jour)
+-- ------------------------------------------------------------
+CREATE TABLE `envoi_commande` (
+  `ID_Envoi` int NOT NULL AUTO_INCREMENT,
+  `Adresse_IP` varchar(45) NOT NULL,
+  `Date_Envoi` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`ID_Envoi`),
+  KEY `Adresse_IP_Date` (`Adresse_IP`, `Date_Envoi`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 

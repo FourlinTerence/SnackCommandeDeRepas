@@ -11,6 +11,10 @@ class GestionAdministrateur
     const ESSAIS_MAX = 5;
     const DUREE_BLOCAGE_MINUTES = 15;
 
+    // Mot de passe du gérant : 10 caractères minimum, 72 maximum (limite de password_hash)
+    const LONGUEUR_MIN_MOT_DE_PASSE = 10;
+    const LONGUEUR_MAX_MOT_DE_PASSE = 72;
+
     private $connexionPDO;
 
     // la classe utilise la connexion déjà ouverte par la page
@@ -42,6 +46,26 @@ class GestionAdministrateur
 
         } catch (PDOException $e) {
             error_log("verifierConnexion : " . $e->getMessage());
+            return false;
+        }
+    }
+
+    // Fonction qui remplace le mot de passe d'un administrateur
+    // Le mot de passe est haché avec password_hash : la base ne contient jamais le mot de passe lui-même.
+    // Retour : true si le mot de passe a été changé, sinon false
+    public function maj_MotDePasse($idAdmin, $motDePasse)
+    {
+        try {
+            $requete = "UPDATE administrateur SET Mot_De_Passe = ? WHERE ID_Administrateur = ?";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, password_hash($motDePasse, PASSWORD_DEFAULT));
+            $requete_preparee->bindValue(2, $idAdmin, PDO::PARAM_INT);
+            $requete_preparee->execute();
+            return $requete_preparee->rowCount() === 1;
+
+        } catch (PDOException $e) {
+            error_log("maj_MotDePasse : " . $e->getMessage());
             return false;
         }
     }

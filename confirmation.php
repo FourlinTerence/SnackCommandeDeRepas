@@ -100,9 +100,7 @@ $moment = $commande['Creneau'] === 'midi' ? 'ce midi' : 'ce soir';
 
     <!-- la commande est enregistrée : on vide le panier du navigateur -->
     <script src="script/JS/panier.js"></script>
-    <script>
-        viderPanier();
-    </script>
+    <script src="script/JS/confirmation.js"></script>
 
 </body>
 

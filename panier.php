@@ -89,6 +89,12 @@ $commandesOuvertes = Creneau::estOuvert();
                     <?php echo Securite::champJeton() ?>
                     <input type="hidden" name="panier" id="champPanier">
 
+                    <!-- champ piège anti-robot : caché aux clients, laissé vide par eux -->
+                    <div class="champPiege" aria-hidden="true">
+                        <label for="siteWeb">Ne pas remplir ce champ</label>
+                        <input type="text" id="siteWeb" name="siteWeb" tabindex="-1" autocomplete="off">
+                    </div>
+
                     <div class="champ">
                         <label for="nom">Nom</label>
                         <input type="text" id="nom" name="nom" maxlength="50" autocomplete="family-name" required<?php echo attributsChamp($erreurs, $valeurs, 'nom') ?>>

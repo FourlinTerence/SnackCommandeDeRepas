@@ -66,6 +66,11 @@ erDiagram
         varchar Adresse_IP "45"
         datetime Date_Tentative
     }
+    envoi_commande {
+        int ID_Envoi PK
+        varchar Adresse_IP "45"
+        datetime Date_Envoi
+    }
 ```
 
 ### Cardinalités
@@ -97,6 +102,7 @@ erDiagram
 | **`Creneau` et `Statut` en `ENUM`** | Peu de valeurs possibles, qui ne changent pas : plus simple qu'une table à part. |
 | **Table `administrateur`** | Un seul gérant aujourd'hui, mais le mot de passe haché (`password_hash`) n'est pas écrit dans le code. |
 | **Table `tentative_connexion`** | Compte les mots de passe faux par adresse IP pour bloquer les tentatives répétées (CA-16). |
+| **Table `envoi_commande`** | Compte les commandes envoyées par adresse IP (6 en 15 minutes au maximum) contre les fausses commandes en série. Lignes effacées après un jour. |
 | **Commandes de plus de 30 jours supprimées** | Données personnelles gardées le moins longtemps possible (compte rendu, « Données des clients »). Index sur `Date_Commande`. |
 
 ---
@@ -149,12 +155,15 @@ classDiagram
         +deleteCommande(int idCommande) bool
         +deleteToutesLesCommandes() bool
         +deleteCommandesAnciennes(int jours) int
+        +insertionEnvoi(string adresseIP) void
+        +compterEnvois(string adresseIP, int minutes) int
     }
 
     class GestionAdministrateur {
         -PDO connexionPDO
         +__construct(MaConnexion connexion)
         +verifierConnexion(string identifiant, string motDePasse) bool
+        +maj_MotDePasse(int idAdmin, string motDePasse) bool
         +insertionTentative(string adresseIP) bool
         +compterTentatives(string adresseIP, int minutes) int
         +deleteTentatives(string adresseIP) bool
