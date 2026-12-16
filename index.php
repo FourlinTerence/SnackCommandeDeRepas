@@ -107,7 +107,7 @@ foreach ($repasCarte as $unRepas) {
                                 <input type="hidden" name="disponible" value="' . ($disponible ? '0' : '1') . '">
                                 <button type="submit" class="boutonAdmin">' . ($disponible ? 'Mettre indisponible' : 'Remettre disponible') . '</button>
                             </form>
-                            <form action="php/BDD/majAfficheCarte.php" method="post">
+                            <form action="php/BDD/majAfficheCarte.php" method="post" data-confirmer="Retirer « ' . $nom . ' » de la carte du jour ? Les clients ne le verront plus. Vous pourrez le remettre depuis « Gérer les repas ».">
                                 ' . Securite::champJeton() . '
                                 <input type="hidden" name="idRepas" value="' . $idRepas . '">
                                 <input type="hidden" name="afficheCarte" value="0">
@@ -215,6 +215,7 @@ foreach ($repasCarte as $unRepas) {
     <script src="script/JS/panier.js"></script>
     <script src="script/JS/carte.js"></script>
     <script src="script/JS/connexionGerant.js"></script>
+    <?php echo $estAdmin ? '<script src="script/JS/confirmerAction.js"></script>' : '' ?>
 
 </body>
 
