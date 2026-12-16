@@ -4,6 +4,17 @@ require_once 'php/Securite.php';
 require_once 'php/Creneau.php';
 require_once 'php/outils.php';
 
+Securite::demarrerSession();
+
+// Mode administrateur : même page, avec des boutons en plus (rendus seulement ici, côté serveur)
+$estAdmin = Securite::estAdmin();
+
+// fenêtre « Espace gérant » : ouverte au chargement si on vient du lien ?connexion=1
+// ou d'un mot de passe faux (message gardé en session par php/BDD/connexionAdmin.php)
+$erreurConnexion = $_SESSION['erreurConnexion'] ?? '';
+unset($_SESSION['erreurConnexion']);
+$ouvrirConnexion = !$estAdmin && (isset($_GET['connexion']) || $erreurConnexion !== '');
+
 $connexion = new MaConnexion();
 $gestionRepas = new GestionRepas($connexion);
 
@@ -44,6 +55,25 @@ foreach ($repasCarte as $unRepas) {
 
     <?php include "module/moduleEnTete.php" ?>
 
+    <?php
+    // Bandeau du mode administrateur (jamais envoyé aux clients)
+    if ($estAdmin) {
+        echo '
+    <section class="barreAdmin" aria-label="Mode administrateur">
+        <div class="barreAdminContenu">
+            <p class="barreAdminStatut">
+                <strong>Mode administrateur</strong>
+                <span>Connecté : M. Payet</span>
+            </p>
+            <form action="php/BDD/deconnexionAdmin.php" method="post">
+                ' . Securite::champJeton() . '
+                <button type="submit" class="boutonAdmin">Se déconnecter</button>
+            </form>
+        </div>
+    </section>';
+    }
+    ?>
+
     <main class="pageCarte">
 
         <!-- Partie titre et horaires -->
@@ -74,8 +104,29 @@ foreach ($repasCarte as $unRepas) {
                     $image = '<div class="carteRepasImage carteRepasSansImage" aria-hidden="true"></div>';
                 }
 
+                // boutons de gestion du gérant : chaque bouton est un petit formulaire POST avec jeton
+                $actionsAdmin = '';
+                if ($estAdmin) {
+                    $idRepas = (int) $unRepas['ID_Repas'];
+                    $actionsAdmin = '
+                        <div class="actionsAdmin">
+                            <form action="php/BDD/majDisponibilite.php" method="post">
+                                ' . Securite::champJeton() . '
+                                <input type="hidden" name="idRepas" value="' . $idRepas . '">
+                                <input type="hidden" name="disponible" value="' . ($disponible ? '0' : '1') . '">
+                                <button type="submit" class="boutonAdmin">' . ($disponible ? 'Mettre indisponible' : 'Remettre disponible') . '</button>
+                            </form>
+                            <form action="php/BDD/majAfficheCarte.php" method="post">
+                                ' . Securite::champJeton() . '
+                                <input type="hidden" name="idRepas" value="' . $idRepas . '">
+                                <input type="hidden" name="afficheCarte" value="0">
+                                <button type="submit" class="boutonAdmin boutonAdminDanger" aria-label="Masquer ' . $nom . ' de la carte">Masquer</button>
+                            </form>
+                        </div>';
+                }
+
                 echo '
-                <article class="carteRepas' . ($disponible ? '' : ' carteRepasIndisponible') . '"' . ($disponible ? ' data-id-repas="' . (int) $unRepas['ID_Repas'] . '"' : '') . '>
+                <article class="carteRepas' . ($disponible ? '' : ' carteRepasIndisponible') . '" id="repas-' . (int) $unRepas['ID_Repas'] . '"' . ($disponible ? ' data-id-repas="' . (int) $unRepas['ID_Repas'] . '"' : '') . '>
                     <div class="carteRepasImageContainer">
                         ' . $image . '
                         ' . ($disponible ? '' : '<span class="badgeIndisponible">Indisponible</span>') . '
@@ -89,6 +140,7 @@ foreach ($repasCarte as $unRepas) {
                                 ' . ($disponible ? 'Choisir' : 'Épuisé') . '
                             </button>
                         </div>
+                        ' . $actionsAdmin . '
                     </div>
                 </article>';
             }
@@ -143,11 +195,35 @@ foreach ($repasCarte as $unRepas) {
         </div>
     </dialog>
 
+    <?php
+    // Fenêtre « Espace gérant » (seulement si le gérant n'est pas déjà connecté)
+    if (!$estAdmin) {
+        echo '
+    <dialog class="fenetreConnexion" id="fenetreConnexion" aria-labelledby="titreConnexion"' . ($ouvrirConnexion ? ' data-ouvrir' : '') . '>
+        <form class="formulaireConnexion" action="php/BDD/connexionAdmin.php" method="post">
+            <h2 class="formulaireTitre" id="titreConnexion">Espace gérant</h2>
+            <p class="formulaireAide">Saisissez votre mot de passe pour afficher les boutons de gestion sur la carte.</p>
+            ' . ($erreurConnexion !== '' ? '<p class="alerteErreur" role="alert">' . Securite::echapper($erreurConnexion) . '</p>' : '') . '
+            ' . Securite::champJeton() . '
+            <div class="champ">
+                <label for="motDePasse">Mot de passe</label>
+                <input type="password" id="motDePasse" name="motDePasse" autocomplete="current-password" required>
+            </div>
+            <div class="boutonsConnexion">
+                <button type="submit" class="boutonCarte">Se connecter</button>
+                <button type="button" class="boutonSecondaire" id="boutonAnnulerConnexion">Annuler</button>
+            </div>
+        </form>
+    </dialog>';
+    }
+    ?>
+
     <?php include "module/moduleFooter.php" ?>
 
     <script id="donneesCarte" type="application/json"><?php echo json_encode($donneesCarte, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?></script>
     <script src="script/JS/panier.js"></script>
     <script src="script/JS/carte.js"></script>
+    <script src="script/JS/connexionGerant.js"></script>
 
 </body>
 

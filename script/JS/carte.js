@@ -131,7 +131,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // sur l'<article>). Le bouton « Choisir » est dans la carte : son clic
     // remonte jusqu'à elle, donc un seul écouteur suffit pour les deux.
     document.querySelectorAll(".carteRepas[data-id-repas]").forEach(function (carte) {
-        carte.addEventListener("click", function () {
+        carte.addEventListener("click", function (evenement) {
+            // en mode administrateur, les boutons « Mettre indisponible » / « Masquer »
+            // sont dans la carte : un clic dessus ne doit pas ouvrir la fenêtre du client
+            if (evenement.target.closest(".actionsAdmin")) {
+                return;
+            }
             // dataset.idRepas lit l'attribut HTML data-id-repas
             ouvrirRepas(carte.dataset.idRepas);
         });

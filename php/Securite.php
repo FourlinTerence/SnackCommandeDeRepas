@@ -1,6 +1,5 @@
 <?php
 // Outils de sécurité (méthodes statiques, voir docs/07-modelisation.md)
-// Le mode administrateur (estAdmin, exigerAdmin) sera ajouté avec la connexion du gérant.
 
 class Securite
 {
@@ -47,6 +46,58 @@ class Securite
     public static function verifierJeton($jeton)
     {
         return !empty($_SESSION['jeton']) && is_string($jeton) && hash_equals($_SESSION['jeton'], $jeton);
+    }
+
+    // ------------------------------------------------------------
+    // Mode administrateur
+    // ------------------------------------------------------------
+
+    // déconnexion automatique après 2 heures sans aucune action du gérant
+    const DUREE_INACTIVITE_ADMIN = 2 * 60 * 60;
+
+    // Fonction qui passe la session en mode administrateur (après le bon mot de passe)
+    public static function connecterAdmin($idAdmin)
+    {
+        // nouvel identifiant de session : un identifiant volé avant la connexion ne sert à rien
+        session_regenerate_id(true);
+        $_SESSION['Role'] = 'admin';
+        $_SESSION['ID_Admin'] = $idAdmin;
+        $_SESSION['DerniereActivite'] = time();
+        // nouveau jeton CSRF pour la session administrateur
+        $_SESSION['jeton'] = bin2hex(random_bytes(32));
+    }
+
+    // Fonction qui quitte le mode administrateur (le panier du navigateur n'est pas touché)
+    public static function deconnecterAdmin()
+    {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+
+    // Fonction qui dit si la session en cours est celle du gérant
+    // (et le déconnecte s'il est resté inactif trop longtemps)
+    public static function estAdmin()
+    {
+        if (($_SESSION['Role'] ?? '') !== 'admin') {
+            return false;
+        }
+        if (time() - ($_SESSION['DerniereActivite'] ?? 0) > self::DUREE_INACTIVITE_ADMIN) {
+            self::deconnecterAdmin();
+            return false;
+        }
+        $_SESSION['DerniereActivite'] = time();
+        return true;
+    }
+
+    // Fonction à mettre en haut de CHAQUE script réservé au gérant :
+    // arrête tout avec une erreur 403 si la session n'est pas administrateur
+    // ou si le jeton CSRF est absent / faux (formulaire venant d'un autre site).
+    public static function exigerAdmin()
+    {
+        if (!self::estAdmin() || !self::verifierJeton($_POST['jeton'] ?? '')) {
+            http_response_code(403);
+            exit("Accès refusé.");
+        }
     }
 
     // Fonction à utiliser pour TOUT texte venant de la base ou du client affiché dans la page

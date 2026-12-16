@@ -31,6 +31,43 @@ class GestionRepas
         }
     }
 
+    // Fonction qui passe un repas en disponible (true) ou indisponible (false)
+    // Un repas indisponible reste affiché sur la carte, grisé et bloqué (CA-02, CA-12).
+    public function maj_Disponibilite($idRepas, $disponible)
+    {
+        try {
+            $requete = "UPDATE repas SET Disponible = ? WHERE ID_Repas = ?";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, $disponible ? 1 : 0, PDO::PARAM_INT);
+            $requete_preparee->bindValue(2, $idRepas, PDO::PARAM_INT);
+            $requete_preparee->execute();
+            return true;
+
+        } catch (PDOException $e) {
+            error_log("maj_Disponibilite : " . $e->getMessage());
+            return false;
+        }
+    }
+
+    // Fonction qui affiche (true) ou retire (false) un repas de la carte du jour
+    public function maj_AfficheCarte($idRepas, $afficheCarte)
+    {
+        try {
+            $requete = "UPDATE repas SET Affiche_Carte = ? WHERE ID_Repas = ?";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, $afficheCarte ? 1 : 0, PDO::PARAM_INT);
+            $requete_preparee->bindValue(2, $idRepas, PDO::PARAM_INT);
+            $requete_preparee->execute();
+            return true;
+
+        } catch (PDOException $e) {
+            error_log("maj_AfficheCarte : " . $e->getMessage());
+            return false;
+        }
+    }
+
     // Fonction qui sélectionne les options d'un repas (ex. « Sans piment »)
     public function selectOptions_Repas($idRepas)
     {
