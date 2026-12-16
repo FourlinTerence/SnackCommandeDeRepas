@@ -7,6 +7,25 @@ $connexion = new MaConnexion();
 $gestionRepas = new GestionRepas($connexion);
 
 $repasCarte = $gestionRepas->selectRepasCarte();
+
+// Données des repas disponibles pour la fenêtre de détail (lues par script/JS/carte.js)
+$donneesCarte = [];
+foreach ($repasCarte as $unRepas) {
+    if ((int) $unRepas['Disponible'] !== 1) {
+        continue;
+    }
+    $idRepas = (int) $unRepas['ID_Repas'];
+
+    $donneesCarte[$idRepas] = [
+        'id' => $idRepas,
+        'nom' => $unRepas['Nom_Repas'],
+        'description' => $unRepas['Description'] ?? '',
+        'prix' => (float) $unRepas['Prix'],
+        'image' => $unRepas['Image'] ?? '',
+        'allergenes' => array_column($gestionRepas->selectAllergenes_Repas($idRepas), 'Nom_Allergene'),
+        'options' => array_column($gestionRepas->selectOptions_Repas($idRepas), 'Nom_Option'),
+    ];
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -57,7 +76,7 @@ $repasCarte = $gestionRepas->selectRepasCarte();
                 }
 
                 echo '
-                <article class="carteRepas' . ($disponible ? '' : ' carteRepasIndisponible') . '">
+                <article class="carteRepas' . ($disponible ? '' : ' carteRepasIndisponible') . '"' . ($disponible ? ' data-id-repas="' . (int) $unRepas['ID_Repas'] . '"' : '') . '>
                     <div class="carteRepasImageContainer">
                         ' . $image . '
                         ' . ($disponible ? '' : '<span class="badgeIndisponible">Indisponible</span>') . '
@@ -67,7 +86,7 @@ $repasCarte = $gestionRepas->selectRepasCarte();
                         <p class="carteRepasDescription">' . Securite::echapper($unRepas['Description']) . '</p>
                         <div class="carteRepasBas">
                             <p class="carteRepasPrix">' . formatPrix($unRepas['Prix']) . '</p>
-                            <button type="button" class="boutonCarte" data-id-repas="' . (int) $unRepas['ID_Repas'] . '"' . ($disponible ? '' : ' disabled') . '>
+                            <button type="button" class="boutonCarte boutonChoisir" data-id-repas="' . (int) $unRepas['ID_Repas'] . '"' . ($disponible ? '' : ' disabled') . '>
                                 ' . ($disponible ? 'Choisir' : 'Épuisé') . '
                             </button>
                         </div>
@@ -79,7 +98,57 @@ $repasCarte = $gestionRepas->selectRepasCarte();
 
     </main>
 
+    <!-- Barre du panier (visible quand le panier n'est pas vide) -->
+
+    <a class="barrePanier" id="barrePanier" href="panier.php" hidden>
+        <span>Voir le panier (<span id="barrePanierNombre">0</span>)</span>
+        <span id="barrePanierTotal">0,00 €</span>
+    </a>
+
+    <p class="messageAjout" id="messageAjout" role="status" aria-live="polite"></p>
+
+    <!-- Fenêtre de détail d'un repas (remplie par script/JS/carte.js) -->
+
+    <dialog class="fenetreRepas" id="fenetreRepas" aria-labelledby="fenetreRepasNom">
+        <form method="dialog">
+            <button class="boutonFermer" aria-label="Fermer">×</button>
+        </form>
+
+        <img class="fenetreRepasImage" id="fenetreRepasImage" src="" alt="" width="800" height="600">
+
+        <div class="fenetreRepasContenu">
+            <h2 class="fenetreRepasNom" id="fenetreRepasNom"></h2>
+            <p class="fenetreRepasPrix" id="fenetreRepasPrix"></p>
+            <p class="fenetreRepasDescription" id="fenetreRepasDescription"></p>
+
+            <section class="fenetreRubrique">
+                <h3 class="fenetreRubriqueTitre">Allergènes</h3>
+                <ul class="listeAllergenes" id="fenetreRepasAllergenes"></ul>
+            </section>
+
+            <fieldset class="fenetreRubrique" id="fenetreRepasOptions">
+                <legend class="fenetreRubriqueTitre">Option</legend>
+                <div class="listeOptions" id="listeOptions"></div>
+            </fieldset>
+
+            <div class="fenetreRubrique fenetreQuantite">
+                <span class="fenetreRubriqueTitre" id="labelQuantite">Quantité</span>
+                <div class="selecteurQuantite" role="group" aria-labelledby="labelQuantite">
+                    <button type="button" class="boutonQuantite" id="boutonMoins" aria-label="Retirer un repas">−</button>
+                    <output class="valeurQuantite" id="valeurQuantite">1</output>
+                    <button type="button" class="boutonQuantite" id="boutonPlus" aria-label="Ajouter un repas">+</button>
+                </div>
+            </div>
+
+            <button type="button" class="boutonCarte boutonLarge" id="boutonAjouterPanier">Ajouter au panier</button>
+        </div>
+    </dialog>
+
     <?php include "module/moduleFooter.php" ?>
+
+    <script id="donneesCarte" type="application/json"><?php echo json_encode($donneesCarte, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?></script>
+    <script src="script/JS/panier.js"></script>
+    <script src="script/JS/carte.js"></script>
 
 </body>
 

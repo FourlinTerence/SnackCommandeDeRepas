@@ -252,12 +252,363 @@ img {
   font-size: 14px;
 }
 
+/* l'attribut hidden gagne toujours, même sur un élément en flex */
+[hidden] {
+  display: none !important;
+}
+
+a.boutonCarte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.boutonLarge {
+  width: 100%;
+}
+
+/* La carte d'un repas disponible s'ouvre au clic */
+.carteRepas[data-id-repas] {
+  cursor: pointer;
+}
+
+/* FENÊTRE DE DÉTAIL D'UN REPAS (<dialog>)
+   Téléphone : feuille qui monte du bas de l'écran */
+.fenetreRepas {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92vh;
+  margin: auto 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 20px 20px 0 0;
+  background: var(--blanc);
+  color: var(--texte);
+  overflow-y: auto;
+}
+
+.fenetreRepas::backdrop {
+  background: rgba(43, 26, 18, 0.55);
+}
+
+.boutonFermer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--texte);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--ombre);
+}
+
+.fenetreRepasImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.fenetreRepasContenu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px 20px;
+}
+
+.fenetreRepasNom {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.fenetreRepasPrix {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--terracotta);
+  margin-top: -8px;
+}
+
+.fenetreRepasDescription {
+  color: var(--texteSecondaire);
+}
+
+.fenetreRubrique {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.fenetreRubriqueTitre {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texteSecondaire);
+}
+
+.listeAllergenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.allergene {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--rougeFond);
+  color: var(--rouge);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.allergeneAucun {
+  color: var(--texteSecondaire);
+  font-size: 15px;
+}
+
+.listeOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: var(--terracotta);
+  background: #FCEBDD;
+}
+
+.option input {
+  accent-color: var(--terracotta);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.fenetreQuantite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fenetreQuantite .fenetreRubriqueTitre {
+  margin: 0;
+}
+
+/* SÉLECTEUR DE QUANTITÉ  − 1 + */
+.selecteurQuantite {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.boutonQuantite {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--blanc);
+  color: var(--texte);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.boutonQuantite:disabled {
+  color: var(--bordure);
+  cursor: not-allowed;
+}
+
+.valeurQuantite {
+  min-width: 32px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* BARRE « VOIR LE PANIER » collée en bas de l'écran */
+.barrePanier {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  margin: 0 auto 16px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--vert);
+  color: var(--blanc);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(31, 77, 58, 0.35);
+}
+
+/* message « ajouté au panier » */
+.messageAjout {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 20;
+  transform: translate(-50%, -150%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--texte);
+  color: var(--blanc);
+  font-size: 15px;
+  transition: transform 0.25s ease;
+  pointer-events: none;
+}
+
+.messageAjoutVisible {
+  transform: translate(-50%, 0);
+}
+
+/* PAGE PANIER */
+.pagePanier {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+.lienRetour {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--terracotta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.panierTitre {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.panierVide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: var(--blanc);
+  border: 1px dashed var(--bordure);
+  border-radius: var(--arrondi);
+}
+
+.listePanier {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lignePanier {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+}
+
+.lignePanierNom {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lignePanierOption {
+  color: var(--texteSecondaire);
+  font-size: 14px;
+}
+
+.lignePanierBas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lignePanierPrix {
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.boutonRetirer {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--rougeFond);
+  color: var(--rouge);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.panierTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px solid var(--bordure);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.panierTotalMontant {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.panierRappel {
+  margin-top: 8px;
+  color: var(--texteSecondaire);
+  font-size: 15px;
+}
+
 /* ============================================================
    TABLETTE
    ============================================================ */
 @media screen and (min-width: 600px) {
   .listeRepas {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* la fenêtre de détail devient une fenêtre centrée */
+  .fenetreRepas {
+    max-width: 520px;
+    margin: auto;
+    border-radius: 20px;
   }
 }
 

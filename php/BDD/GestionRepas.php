@@ -30,4 +30,42 @@ class GestionRepas
             return [];
         }
     }
+
+    // Fonction qui sélectionne les options d'un repas (ex. « Sans piment »)
+    public function selectOptions_Repas($idRepas)
+    {
+        try {
+            $requete = "SELECT ID_Option, Nom_Option FROM option_repas WHERE ID_Repas = ? ORDER BY ID_Option";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, $idRepas, PDO::PARAM_INT);
+            $requete_preparee->execute();
+            return $requete_preparee->fetchAll();
+
+        } catch (PDOException $e) {
+            error_log("selectOptions_Repas : " . $e->getMessage());
+            return [];
+        }
+    }
+
+    // Fonction qui sélectionne les allergènes d'un repas, par ordre alphabétique
+    public function selectAllergenes_Repas($idRepas)
+    {
+        try {
+            $requete = "SELECT allergene.ID_Allergene, allergene.Nom_Allergene
+                FROM repas_allergene
+                INNER JOIN allergene ON allergene.ID_Allergene = repas_allergene.ID_Allergene
+                WHERE repas_allergene.ID_Repas = ?
+                ORDER BY allergene.Nom_Allergene";
+
+            $requete_preparee = $this->connexionPDO->prepare($requete);
+            $requete_preparee->bindValue(1, $idRepas, PDO::PARAM_INT);
+            $requete_preparee->execute();
+            return $requete_preparee->fetchAll();
+
+        } catch (PDOException $e) {
+            error_log("selectAllergenes_Repas : " . $e->getMessage());
+            return [];
+        }
+    }
 }
