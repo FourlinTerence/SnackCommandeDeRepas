@@ -131,6 +131,112 @@ document.addEventListener("DOMContentLoaded", function () {
     // Premier affichage à l'ouverture de la page
     afficherPanier();
 
+
+    // ------------------------------------------------------------
+    // Formulaire de commande (présent seulement quand les commandes sont ouvertes)
+    //
+    // Avant l'envoi :
+    //   1. on vérifie les champs dans le navigateur, pour afficher les erreurs
+    //      tout de suite (CA-07). Le serveur refait les MÊMES contrôles dans
+    //      php/BDD/insertionCommande.php : ceux du navigateur peuvent être contournés.
+    //   2. on copie le panier (localStorage) dans le champ caché « panier »,
+    //      car le serveur ne peut pas lire le localStorage du client.
+    //   3. on désactive le bouton pour éviter une commande envoyée deux fois.
+    // ------------------------------------------------------------
+    const formulaire = document.getElementById("formulaireCommande");
+
+    if (formulaire) {
+        // mêmes règles que le serveur : lettres, espaces, apostrophes, tirets
+        const formatNom = /^\p{L}[\p{L}\s'’-]*$/u;
+        // 10 chiffres commençant par 0, ou +262 / +33 suivi de 9 chiffres
+        const formatTelephone = /^(0|\+262|\+33)[1-9][0-9]{8}$/;
+
+        // Fonction qui affiche (ou enlève si message est vide) l'erreur sous un champ
+        function afficherErreur(champ, message) {
+            let erreur = document.getElementById("erreur-" + champ.id);
+
+            if (!message) {
+                if (erreur) {
+                    erreur.remove();
+                }
+                champ.removeAttribute("aria-invalid");
+                champ.removeAttribute("aria-describedby");
+                return;
+            }
+
+            if (!erreur) {
+                erreur = document.createElement("p");
+                erreur.className = "champErreur";
+                erreur.id = "erreur-" + champ.id;
+                champ.after(erreur);
+            }
+            erreur.textContent = message;
+            // aria-invalid + aria-describedby : le lecteur d'écran annonce l'erreur du champ
+            champ.setAttribute("aria-invalid", "true");
+            champ.setAttribute("aria-describedby", erreur.id);
+        }
+
+        // Fonction qui contrôle un champ et renvoie le message d'erreur ("" si correct)
+        function verifierChamp(champ) {
+            const valeur = champ.value.trim();
+
+            if (champ.id === "telephone") {
+                if (valeur === "") {
+                    return "Indiquez votre numéro de téléphone.";
+                }
+                // on enlève espaces, points et tirets : « 0692 12 34 56 » est accepté
+                return formatTelephone.test(valeur.replace(/[\s.\-]/g, "")) ? "" : "Numéro invalide. Exemple : 0692 12 34 56.";
+            }
+
+            const libelle = champ.id === "nom" ? "nom" : "prénom";
+            if (valeur === "") {
+                return "Indiquez votre " + libelle + ".";
+            }
+            return formatNom.test(valeur) ? "" : "Le " + libelle + " ne doit contenir que des lettres (50 au maximum).";
+        }
+
+        const champs = [document.getElementById("nom"), document.getElementById("prenom"), document.getElementById("telephone")];
+
+        // quand le client quitte un champ déjà en erreur, on revérifie (l'erreur disparaît une fois corrigé)
+        champs.forEach(function (champ) {
+            champ.addEventListener("blur", function () {
+                if (champ.getAttribute("aria-invalid") === "true") {
+                    afficherErreur(champ, verifierChamp(champ));
+                }
+            });
+        });
+
+        formulaire.addEventListener("submit", function (evenement) {
+            // 1. contrôle des champs ; on place le curseur sur le premier champ en erreur
+            let premierChampFaux = null;
+            champs.forEach(function (champ) {
+                const message = verifierChamp(champ);
+                afficherErreur(champ, message);
+                if (message && !premierChampFaux) {
+                    premierChampFaux = champ;
+                }
+            });
+
+            const panier = lirePanier();
+            if (premierChampFaux || panier.length === 0) {
+                evenement.preventDefault(); // on bloque l'envoi
+                if (premierChampFaux) {
+                    premierChampFaux.focus();
+                }
+                return;
+            }
+
+            // 2. le panier part en JSON dans le champ caché (seuls id, option et quantité
+            //    seront utilisés par le serveur : il relit les noms et les prix dans la base)
+            document.getElementById("champPanier").value = JSON.stringify(panier);
+
+            // 3. un seul envoi
+            const bouton = document.getElementById("boutonValider");
+            bouton.disabled = true;
+            bouton.textContent = "Envoi en cours…";
+        });
+    }
+
     // Si le panier change dans un autre onglet (ajout depuis la carte ouverte
     // à côté), le navigateur envoie l'événement « storage » : on redessine.
     window.addEventListener("storage", function (evenement) {

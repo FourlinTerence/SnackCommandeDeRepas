@@ -596,6 +596,156 @@ a.boutonCarte {
   font-size: 15px;
 }
 
+/* ÉTAT DES COMMANDES sur la carte : « ouvertes jusqu'à 11 h » / « fermées » */
+.etatCommandes {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--rougeFond);
+  color: var(--rouge);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.etatOuvert {
+  background: var(--vertClair);
+  color: var(--vert);
+}
+
+/* MESSAGES D'ERREUR */
+.alerteErreur {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--rouge);
+  border-radius: 8px;
+  background: var(--rougeFond);
+  color: var(--rouge);
+  font-weight: 600;
+}
+
+.champErreur {
+  margin-top: 4px;
+  color: var(--rouge);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* FORMULAIRE DE COMMANDE */
+.formulaireCommande,
+.commandesFermees,
+.recapitulatif {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 18px 16px;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--arrondi);
+}
+
+.commandesFermees {
+  gap: 8px;
+  border-color: var(--rouge);
+  background: var(--rougeFond);
+}
+
+.formulaireTitre {
+  font-size: 20px;
+}
+
+.formulaireAide,
+.mentionDonnees {
+  color: var(--texteSecondaire);
+  font-size: 14px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.champ label {
+  font-weight: 700;
+}
+
+.champ input {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #CDBBA8;
+  border-radius: 10px;
+  background: var(--blanc);
+  color: var(--texte);
+  font-family: inherit;
+  font-size: 16px; /* 16 px minimum : évite le zoom automatique sur iPhone */
+}
+
+.champ input:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 1px;
+}
+
+.champ input[aria-invalid="true"] {
+  border: 2px solid var(--rouge);
+}
+
+/* texte qui ne doit pas être coupé en fin de ligne (numéro de téléphone) */
+.sansCoupure {
+  white-space: nowrap;
+}
+
+/* PAGE CONFIRMATION */
+.confirmation {
+  text-align: center;
+}
+
+.confirmationIcone {
+  width: 64px;
+  height: 64px;
+  margin: 8px auto 12px;
+  border-radius: 50%;
+  background: var(--vertClair);
+  color: var(--vert);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 64px;
+}
+
+.recapitulatif {
+  margin-bottom: 16px;
+}
+
+.listeRecap {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ligneRecap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.recapitulatif .panierTotal {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.recapClient {
+  color: var(--texteSecondaire);
+  font-size: 15px;
+}
+
+.pagePanier > .boutonLarge {
+  margin-top: 20px;
+}
+
 /* ============================================================
    TABLETTE
    ============================================================ */

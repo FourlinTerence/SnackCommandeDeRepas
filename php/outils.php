@@ -16,3 +16,12 @@ function dateDuJour()
 
     return $jours[(int) date('w')] . ' ' . date('j') . ' ' . $mois[(int) date('n') - 1];
 }
+
+// « 0692987654 » -> « 0692 98 76 54 » ; les autres formats (+262...) restent tels quels
+function formatTelephone($telephone)
+{
+    if (preg_match('/^0[0-9]{9}$/', $telephone)) {
+        return substr($telephone, 0, 4) . ' ' . substr($telephone, 4, 2) . ' ' . substr($telephone, 6, 2) . ' ' . substr($telephone, 8, 2);
+    }
+    return $telephone;
+}

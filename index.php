@@ -1,6 +1,7 @@
 <?php
 require_once 'php/BDD/GestionRepas.php';
 require_once 'php/Securite.php';
+require_once 'php/Creneau.php';
 require_once 'php/outils.php';
 
 $connexion = new MaConnexion();
@@ -50,10 +51,8 @@ foreach ($repasCarte as $unRepas) {
         <section class="carteIntro">
             <p class="carteDate"><?php echo dateDuJour() ?></p>
             <h1 class="carteTitre">Carte du jour</h1>
-            <p class="carteHoraires">
-                Commandes en ligne de <strong>9 h à 11 h</strong> pour le midi
-                et de <strong>16 h à 19 h</strong> pour le soir.
-            </p>
+            <p class="etatCommandes<?php echo Creneau::estOuvert() ? ' etatOuvert' : '' ?>"><?php echo Creneau::texteEtat() ?></p>
+            <p class="carteHoraires">Commandes en ligne <?php echo Creneau::texteHoraires() ?>.</p>
         </section>
 
         <!-- Partie liste des repas -->
