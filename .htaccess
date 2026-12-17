@@ -44,8 +44,10 @@ RedirectMatch 404 (?i)\.(sql|md|bak|log|ini)$
 </IfModule>
 
 # --- 4. HTTPS obligatoire (À ACTIVER EN LIGNE, une fois le certificat SSL installé
-# dans le panneau InfinityFree). Enlever le « # » devant les 3 lignes suivantes.
+# dans le panneau InfinityFree). Enlever le « # » devant les 4 lignes suivantes.
 # Ne pas activer en local : XAMPP fonctionne en http://localhost.
+# La 2e condition évite une boucle de redirection derrière le serveur intermédiaire.
 # RewriteEngine On
 # RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
