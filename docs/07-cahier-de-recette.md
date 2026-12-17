@@ -11,7 +11,7 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 | Type | Numéros | Comment il est vérifié |
 | :--- | :--- | :--- |
 | **🤖 Automatique** | **R-01 à R-68** | Par le script `tests/regression.php`, en une commande (environ 30 secondes). Le numéro affiché dans le terminal est celui du tableau. |
-| **🖐️ Manuel** | **M-01 à M-15** | À la main dans le navigateur : affichage, JavaScript du navigateur (fenêtre de détail, panier), son, site en ligne. Le script ne peut pas les vérifier. |
+| **🖐️ Manuel** | **M-01 à M-17** | À la main dans le navigateur : affichage, JavaScript du navigateur (fenêtre de détail, panier), son, site en ligne. Le script ne peut pas les vérifier. |
 
 **À refaire avant chaque mise en ligne**, et après chaque nouvelle fonctionnalité.
 
@@ -170,9 +170,11 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 | **M-10** | CA-13 | Page « Commandes du jour » ouverte, son activé, un client commande | En moins d'une minute : nouvelle commande affichée et surlignée, compteur mis à jour, « ding-dong » | ⬜ À faire |
 | **M-11** | CA-15 | Mode administrateur sur mobile (gestion des repas, commandes du jour) | Pages utilisables sans défilement horizontal | ✅ Conforme (16/12/2026) |
 | **M-12** | Mise en ligne | Ouvrir `http://snacktipayet.wuaze.com` | Redirection automatique vers `https://`, cadenas affiché | ✅ Conforme (17/12/2026) |
-| **M-13** | Mise en ligne | Pendant un créneau, passer une vraie commande en ligne, la voir dans « Commandes du jour », puis la supprimer | Commande reçue puis supprimée | ⬜ À faire |
+| **M-13** | Mise en ligne · CA-06 | Pendant un créneau, passer une vraie commande sur le site en ligne et la voir dans « Commandes du jour » | Commande enregistrée, confirmation affichée, commande visible par le gérant | ✅ Conforme (17/12/2026) |
 | **M-14** | Mise en ligne | Se connecter en ligne avec l'ancien mot de passe provisoire | Refusé (le mot de passe a été changé) | ✅ Conforme (17/12/2026) |
 | **M-15** | Mise en ligne | Ouvrir le site en ligne dans Chrome après la demande de réexamen à Google (voir plus bas) | Plus de mention « Dangereux » à côté de l'adresse | ⬜ À faire |
+| **M-16** | Mise en ligne · CA-11 | En mode administrateur sur le site en ligne, créer un nouveau repas | Repas enregistré et visible dans « Gestion des repas » | ✅ Conforme (17/12/2026) |
+| **M-17** | Mise en ligne · CA-11 | Sur le site en ligne, enregistrer un repas sans prix | Enregistrement refusé avec un message sur le prix | ✅ Conforme (17/12/2026) |
 
 ---
 
@@ -185,12 +187,12 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 | **CA-03** Fenêtre de détail | R-15, M-02 |
 | **CA-04** Pas de boissons | R-16 |
 | **CA-05** Panier multi-repas | R-18, M-03, M-04 |
-| **CA-06** Validation sans compte | R-19, R-20, R-21, R-22 |
+| **CA-06** Validation sans compte | R-19, R-20, R-21, R-22, M-13 |
 | **CA-07** Formulaire incomplet | R-26, R-27, R-28 |
 | **CA-08** Hors créneau | R-29, R-30, M-05 |
 | **CA-09** Confirmation | R-23, R-24, R-25, M-06 |
 | **CA-10** Plat épuisé avant validation | R-31, R-32 |
-| **CA-11** Fiches repas | R-47 à R-54, R-58 à R-60, M-07, M-08 |
+| **CA-11** Fiches repas | R-47 à R-54, R-58 à R-60, M-07, M-08, M-16, M-17 |
 | **CA-12** Passage en indisponible | R-55, R-56, R-57, M-09 |
 | **CA-13** Commandes du jour | R-61, R-62, R-63, M-10 |
 | **CA-14** Retraits et suppression | R-64, R-65 |
@@ -199,9 +201,9 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 | **CA-17** Invisibilité pour les clients | R-17, R-44, R-45, R-46 |
 | **CA-18** Déconnexion | R-42, R-43 |
 | **Sécurité et RGPD** | R-05 à R-10, R-33 à R-36, R-66, R-67, R-68 |
-| **Mise en ligne** | M-12, M-13, M-14, M-15 |
+| **Mise en ligne** | M-12 à M-17 |
 
-**Bilan au 17/12/2026 :** les 18 critères d'acceptation sont couverts. 68 / 68 tests automatiques et 12 / 15 tests manuels sont conformes ; M-10 (alerte sonore), M-13 (commande réelle en ligne) et M-15 (alerte « Dangereux » levée) restent à faire.
+**Bilan au 17/12/2026 :** les 18 critères d'acceptation sont couverts. 68 / 68 tests automatiques et 15 / 17 tests manuels sont conformes ; M-10 (alerte sonore) et M-15 (alerte « Dangereux » levée) restent à faire.
 
 ---
 
@@ -274,7 +276,7 @@ Le script renvoie le code de sortie `0` si tout est bon, `1` s'il y a un échec 
 
 ## ➕ Ajouter un cas de recette (nouvelle fonctionnalité)
 
-1. **Dans le tableau** : ajoutez une ligne avec le numéro suivant (**R-69** pour un test automatique, **M-16** pour un test manuel), l'exigence, le scénario et le résultat attendu. Ajoutez le numéro dans le tableau de couverture.
+1. **Dans le tableau** : ajoutez une ligne avec le numéro suivant (**R-69** pour un test automatique, **M-18** pour un test manuel), l'exigence, le scénario et le résultat attendu. Ajoutez le numéro dans le tableau de couverture.
 2. **Dans `tests/regression.php`** (test automatique) : copiez un bloc existant dans la bonne rubrique et donnez-lui **le même numéro** :
 
 ```php

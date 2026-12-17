@@ -110,7 +110,7 @@ Le mot de passe provisoire du gérant figure dans le script SQL, donc dans le d�
 | Code source de la carte (Ctrl+U), chercher `password` | Aucun résultat |
 | Pendant un créneau : passer une commande, la voir dans « Commandes du jour », la supprimer | Commande reçue puis supprimée |
 
-Reporter les résultats dans le [cahier de recette](07-cahier-de-recette.md) (cas M-12 à M-15).
+Reporter les résultats dans le [cahier de recette](07-cahier-de-recette.md) (cas M-12 à M-17).
 
 ---
 
