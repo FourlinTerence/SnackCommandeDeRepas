@@ -4,9 +4,9 @@
 -- Compatible MariaDB 10.4 (XAMPP) et MySQL / MariaDB (InfinityFree).
 --
 -- Import dans phpMyAdmin : onglet « Importer », choisir ce fichier, « Exécuter ».
--- Sur InfinityFree : la base est déjà créée par l'hébergeur (nom imposé).
--- Supprimez alors les deux lignes CREATE DATABASE et USE ci-dessous,
--- sélectionnez votre base à gauche dans phpMyAdmin, puis importez.
+-- Avant l'import, sélectionnez la base à gauche dans phpMyAdmin.
+-- Sur InfinityFree, la base est créée dans le panneau de l'hébergeur (nom imposé,
+-- ex. if0_12345678_snack) : le script ne crée pas de base, il crée seulement les tables.
 --
 -- Attention : relancer ce script efface toutes les données existantes.
 -- ============================================================
