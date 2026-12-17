@@ -6,3 +6,6 @@ figma-plugin/
 
 # Identifiants de la base (modèle : php/BDD/config.exemple.php)
 php/BDD/config.php
+
+# Fichiers de mise en ligne (config.php de production avec le mot de passe de la base)
+deploiement/
