@@ -384,7 +384,7 @@ function client($creneau = 'midi')
 function gerantConnecte()
 {
     $navigateur = client();
-    $jeton = jetonDe($navigateur->get('index.php'));
+    $jeton = jetonDe($navigateur->get('index.php?connexion=1'));
     $reponse = $navigateur->post('php/BDD/connexionAdmin.php', ['jeton' => $jeton, 'motDePasse' => MOT_DE_PASSE_PROVISOIRE]);
     verifierRedirection('index.php', $reponse, "La connexion du gérant a échoué");
     return $navigateur;
@@ -410,7 +410,7 @@ function commander(Navigateur $client, $panier, $champs = [])
     // on le lit alors sur la carte (même session, même jeton)
     if (!isset($champs['jeton'])) {
         $panierPage = $client->get('panier.php');
-        $champs['jeton'] = str_contains($panierPage->corps, 'name="jeton"') ? jetonDe($panierPage) : jetonDe($client->get('index.php'));
+        $champs['jeton'] = str_contains($panierPage->corps, 'name="jeton"') ? jetonDe($panierPage) : jetonDe($client->get('index.php?connexion=1'));
     }
     $formulaire = $champs + [
         'nom' => 'Payet',

@@ -14,7 +14,7 @@
 // test : vos repas et vos commandes ne sont jamais touchés.
 //
 // AJOUTER UN TEST (nouvelle fonctionnalité) : copier un bloc « test(...) » ci-dessous,
-// dans la bonne rubrique, lui donner le numéro de recette suivant (R-68, R-69...),
+// dans la bonne rubrique, lui donner le numéro de recette suivant (R-69, R-70...),
 // ajouter la même ligne dans le cahier de recette (docs/07-cahier-de-recette.md),
 // puis relancer le script. Chaque test repart d'une base neuve.
 // ============================================================
@@ -237,6 +237,17 @@ test("R-10 · Un nom de plat contenant du HTML est affiché sans être exécuté
     verifierNeContientPas($page, '<script>alert(1)</script>', "Faille XSS : le nom du plat n'est pas échappé.");
     verifierNeContientPas($page, '<img src=x onerror', "Faille XSS : la description n'est pas échappée.");
     verifierContient($page, '&lt;script&gt;alert(1)&lt;/script&gt;');
+});
+
+// Un champ mot de passe sur la page d'accueil d'un site neuf fait croire aux robots
+// anti-hameçonnage (Google Safe Browsing) à une fausse page de connexion : site « Dangereux ».
+test("R-68 · Sécurité · Les pages des clients ne contiennent aucun champ mot de passe", function () {
+    foreach (['index.php', 'panier.php'] as $pageClient) {
+        $page = client()->get($pageClient);
+        verifierNeContientPas($page, 'type="password"', "La page " . $pageClient . " contient un champ mot de passe.");
+        verifierNeContientPas($page, 'connexionAdmin.php', "La page " . $pageClient . " contient le formulaire de connexion du gérant.");
+    }
+    verifierContient(client()->get('index.php?connexion=1'), 'type="password"', "Le lien « Espace gérant » doit toujours afficher le formulaire.");
 });
 
 // ============================================================
@@ -478,7 +489,7 @@ test("R-37 · CA-15 · Le lien « Espace gérant » ouvre la fenêtre de connexi
 
 test("R-38 · CA-15 · Le bon mot de passe active le mode administrateur", function () {
     $gerant = client();
-    $jeton = jetonDe($gerant->get('index.php'));
+    $jeton = jetonDe($gerant->get('index.php?connexion=1'));
     $sessionAvant = $gerant->cookie('SnackTiPayet');
     verifierRedirection('index.php', $gerant->post('php/BDD/connexionAdmin.php', ['jeton' => $jeton, 'motDePasse' => MOT_DE_PASSE_PROVISOIRE]));
     verifier($gerant->cookie('SnackTiPayet') !== $sessionAvant, "L'identifiant de session doit changer à la connexion.");
@@ -492,7 +503,7 @@ test("R-38 · CA-15 · Le bon mot de passe active le mode administrateur", funct
 
 test("R-39 · CA-16 · Un mauvais mot de passe est refusé", function () {
     $visiteur = client();
-    $jeton = jetonDe($visiteur->get('index.php'));
+    $jeton = jetonDe($visiteur->get('index.php?connexion=1'));
     $reponse = $visiteur->post('php/BDD/connexionAdmin.php', ['jeton' => $jeton, 'motDePasse' => "' OR '1'='1"]);
     verifierRedirection('index.php?connexion=1', $reponse);
     $page = $visiteur->suivre($reponse);
@@ -504,10 +515,10 @@ test("R-39 · CA-16 · Un mauvais mot de passe est refusé", function () {
 test("R-40 · CA-16 · Après 5 erreurs, même le bon mot de passe est bloqué", function () {
     $visiteur = client();
     for ($essai = 1; $essai <= 5; $essai++) {
-        $jeton = jetonDe($visiteur->get('index.php'));
+        $jeton = jetonDe($visiteur->get('index.php?connexion=1'));
         $visiteur->post('php/BDD/connexionAdmin.php', ['jeton' => $jeton, 'motDePasse' => 'mauvais' . $essai]);
     }
-    $jeton = jetonDe($visiteur->get('index.php'));
+    $jeton = jetonDe($visiteur->get('index.php?connexion=1'));
     $page = $visiteur->postEtSuivre('php/BDD/connexionAdmin.php', ['jeton' => $jeton, 'motDePasse' => MOT_DE_PASSE_PROVISOIRE]);
     verifierContient($page, "Trop d&#039;essais");
     verifierNeContientPas($page, 'Mode administrateur');
@@ -569,7 +580,7 @@ function empreinteBase()
 test("R-44 · CA-17 · Sans connexion, chaque action du gérant répond 403 et ne change rien", function () {
     $avant = empreinteBase();
     $visiteur = client();
-    $jeton = jetonDe($visiteur->get('index.php')); // même avec un jeton valide de client
+    $jeton = jetonDe($visiteur->get('index.php?connexion=1')); // même avec un jeton valide de client
     foreach (actionsReservees() as $script => $champs) {
         verifierStatut(403, $visiteur->post('php/BDD/' . $script, $champs + ['jeton' => $jeton]), "Action « " . $script . " » non bloquée");
     }
@@ -847,11 +858,11 @@ test("R-67 · Changement réussi : l'ancien mot de passe ne marche plus, le nouv
     verifier(str_starts_with((string) BaseTest::valeur("SELECT Mot_De_Passe FROM administrateur"), '$2y$'), "Le mot de passe doit être haché en base.");
 
     $ancien = client();
-    $jeton = jetonDe($ancien->get('index.php'));
+    $jeton = jetonDe($ancien->get('index.php?connexion=1'));
     verifierRedirection('index.php?connexion=1', $ancien->post('php/BDD/connexionAdmin.php', ['jeton' => $jeton, 'motDePasse' => MOT_DE_PASSE_PROVISOIRE]), "L'ancien mot de passe ne doit plus marcher");
 
     $nouvelle = client();
-    $jeton = jetonDe($nouvelle->get('index.php'));
+    $jeton = jetonDe($nouvelle->get('index.php?connexion=1'));
     verifierRedirection('index.php', $nouvelle->post('php/BDD/connexionAdmin.php', ['jeton' => $jeton, 'motDePasse' => $nouveau]), "Le nouveau mot de passe doit marcher");
 });
 

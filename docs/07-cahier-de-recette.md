@@ -10,8 +10,8 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 
 | Type | Numéros | Comment il est vérifié |
 | :--- | :--- | :--- |
-| **🤖 Automatique** | **R-01 à R-67** | Par le script `tests/regression.php`, en une commande (environ 30 secondes). Le numéro affiché dans le terminal est celui du tableau. |
-| **🖐️ Manuel** | **M-01 à M-14** | À la main dans le navigateur : affichage, JavaScript du navigateur (fenêtre de détail, panier), son, site en ligne. Le script ne peut pas les vérifier. |
+| **🤖 Automatique** | **R-01 à R-68** | Par le script `tests/regression.php`, en une commande (environ 30 secondes). Le numéro affiché dans le terminal est celui du tableau. |
+| **🖐️ Manuel** | **M-01 à M-15** | À la main dans le navigateur : affichage, JavaScript du navigateur (fenêtre de détail, panier), son, site en ligne. Le script ne peut pas les vérifier. |
 
 **À refaire avant chaque mise en ligne**, et après chaque nouvelle fonctionnalité.
 
@@ -32,7 +32,7 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 
 ## 🤖 Tableau de recette · Tests automatiques
 
-> **Dernière exécution : 17/12/2026 · 67 / 67 conformes** (`C:\xampp\php\php.exe tests\regression.php`)
+> **Dernière exécution : 17/12/2026 · 68 / 68 conformes** (`C:\xampp\php\php.exe tests\regression.php`)
 
 ### Qualité du code et mode test
 
@@ -53,6 +53,7 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 | **R-08** | Sécurité | Lire le cookie de session | Cookie `HttpOnly` et `SameSite=Strict` | ✅ Conforme |
 | **R-09** | Sécurité | Envoyer un identifiant de session inventé | Le site le remplace par un nouvel identifiant | ✅ Conforme |
 | **R-10** | Sécurité (XSS) | Plat dont le nom contient `<script>` et la description `<img onerror>` | Texte affiché tel quel, jamais exécuté | ✅ Conforme |
+| **R-68** | Sécurité (hameçonnage) | Chercher un champ mot de passe sur la carte et le panier vus par un client | Aucun champ mot de passe ni formulaire de connexion (sinon Google Safe Browsing peut classer le site « Dangereux ») ; le formulaire n'apparaît qu'avec le lien « Espace gérant » | ✅ Conforme |
 
 ### CA-01 à CA-04 · Carte du jour
 
@@ -94,7 +95,7 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 
 | N° | Exigence | Scénario testé | Résultat attendu | Résultat obtenu |
 | :--- | :--- | :--- | :--- | :--- |
-| **R-37** | CA-15 | Le gérant touche « Espace gérant » | La fenêtre de connexion s'ouvre | ✅ Conforme |
+| **R-37** | CA-15 | Le gérant touche « Espace gérant » | La carte se recharge avec la fenêtre de connexion ouverte (elle n'existe pas sur la carte normale, voir R-68) | ✅ Conforme |
 | **R-38** | CA-15 | Bon mot de passe | Même page en mode administrateur (bandeau, boutons, « Commandes du jour (2) »), nouvel identifiant de session | ✅ Conforme |
 | **R-39** | CA-16 | Mauvais mot de passe (dont `' OR '1'='1`) | Refusé avec « Mot de passe incorrect », tentative comptée, page en mode client | ✅ Conforme |
 | **R-40** | CA-16 | 5 mots de passe faux, puis le bon | Bloqué : « Trop d'essais » | ✅ Conforme |
@@ -171,6 +172,7 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 | **M-12** | Mise en ligne | Ouvrir `http://snacktipayet.wuaze.com` | Redirection automatique vers `https://`, cadenas affiché | ✅ Conforme (17/12/2026) |
 | **M-13** | Mise en ligne | Pendant un créneau, passer une vraie commande en ligne, la voir dans « Commandes du jour », puis la supprimer | Commande reçue puis supprimée | ⬜ À faire |
 | **M-14** | Mise en ligne | Se connecter en ligne avec l'ancien mot de passe provisoire | Refusé (le mot de passe a été changé) | ✅ Conforme (17/12/2026) |
+| **M-15** | Mise en ligne | Ouvrir le site en ligne dans Chrome après la demande de réexamen à Google (voir plus bas) | Plus de mention « Dangereux » à côté de l'adresse | ⬜ À faire |
 
 ---
 
@@ -196,10 +198,27 @@ Chaque ligne des tableaux ci-dessous est un **cas de recette** : un scénario, l
 | **CA-16** Mot de passe incorrect | R-39, R-40, R-41 |
 | **CA-17** Invisibilité pour les clients | R-17, R-44, R-45, R-46 |
 | **CA-18** Déconnexion | R-42, R-43 |
-| **Sécurité et RGPD** | R-05 à R-10, R-33 à R-36, R-66, R-67 |
-| **Mise en ligne** | M-12, M-13, M-14 |
+| **Sécurité et RGPD** | R-05 à R-10, R-33 à R-36, R-66, R-67, R-68 |
+| **Mise en ligne** | M-12, M-13, M-14, M-15 |
 
-**Bilan au 17/12/2026 :** les 18 critères d'acceptation sont couverts. 67 / 67 tests automatiques et 12 / 14 tests manuels sont conformes ; M-10 (alerte sonore) et M-13 (commande réelle en ligne) restent à faire.
+**Bilan au 17/12/2026 :** les 18 critères d'acceptation sont couverts. 68 / 68 tests automatiques et 12 / 15 tests manuels sont conformes ; M-10 (alerte sonore), M-13 (commande réelle en ligne) et M-15 (alerte « Dangereux » levée) restent à faire.
+
+---
+
+## 🚩 Alerte « Dangereux » dans Chrome (M-15)
+
+Le 17/12/2026, Chrome affichait « Dangereux » à côté de l'adresse du site en ligne. Ce n'est **pas** un problème de HTTPS (le site est en HTTPS, M-12) : c'est **Google Safe Browsing**, qui avait classé `snacktipayet.wuaze.com` parmi les pages qui « incitent à fournir des informations personnelles » (vérifiable sur [transparencyreport.google.com/safe-browsing/search](https://transparencyreport.google.com/safe-browsing/search?url=snacktipayet.wuaze.com)).
+
+**Cause probable :** fausse alerte. Un site tout neuf, sur un sous-domaine gratuit, dont la page d'accueil contenait (caché) un champ mot de passe, ressemble pour les robots à une fausse page de connexion.
+
+**Correction dans le code :** le formulaire « Espace gérant » n'est plus écrit dans la carte vue par les clients, seulement quand on touche le lien « Espace gérant » (R-68).
+
+**Demande de réexamen à Google** (à faire par le propriétaire du site, une fois la correction en ligne) :
+
+1. Ouvrir [Google Search Console](https://search.google.com/search-console) et ajouter la propriété **« Préfixe de l'URL »** `https://snacktipayet.wuaze.com/`.
+2. Valider la propriété avec la méthode **« Fichier HTML »** : télécharger le fichier proposé et l'envoyer avec FileZilla à la racine du site (`/snacktipayet.wuaze.com/htdocs/`), puis cliquer « Valider ».
+3. Menu **Sécurité et actions manuelles → Problèmes de sécurité** : cliquer **« Demander un examen »** et expliquer la correction, par exemple : *« Site de commande de repas d'un snack. Le formulaire de connexion du gérant était présent (caché) sur la page d'accueil ; il n'apparaît plus que sur demande. Le site ne collecte que nom, prénom et téléphone pour le retrait des commandes, sans paiement en ligne. »*
+4. Attendre la réponse de Google (de quelques jours à quelques semaines), puis refaire M-15.
 
 ---
 
@@ -219,7 +238,7 @@ CA-05 à CA-10 · Panier et commande
   ✔ R-18 · CA-05 · La page panier contient le formulaire et le rappel du paiement
   ✔ R-19 · CA-06 · Une commande valide est enregistrée
   ...
-TOUT EST BON · 67 réussi(s), 0 en échec sur 67
+TOUT EST BON · 68 réussi(s), 0 en échec sur 68
 ```
 
 Si un cas échoue, il est affiché en rouge avec la raison. Il suffit de chercher son numéro dans le tableau ci-dessus pour savoir quelle exigence est touchée :
@@ -255,11 +274,11 @@ Le script renvoie le code de sortie `0` si tout est bon, `1` s'il y a un échec 
 
 ## ➕ Ajouter un cas de recette (nouvelle fonctionnalité)
 
-1. **Dans le tableau** : ajoutez une ligne avec le numéro suivant (**R-68** pour un test automatique, **M-15** pour un test manuel), l'exigence, le scénario et le résultat attendu. Ajoutez le numéro dans le tableau de couverture.
+1. **Dans le tableau** : ajoutez une ligne avec le numéro suivant (**R-69** pour un test automatique, **M-16** pour un test manuel), l'exigence, le scénario et le résultat attendu. Ajoutez le numéro dans le tableau de couverture.
 2. **Dans `tests/regression.php`** (test automatique) : copiez un bloc existant dans la bonne rubrique et donnez-lui **le même numéro** :
 
 ```php
-test("R-68 · CA-12 · Un plat remis disponible peut être commandé", function () {
+test("R-69 · CA-12 · Un plat remis disponible peut être commandé", function () {
     $gerant = gerantConnecte();
     actionGerant($gerant, 'majDisponibilite.php', ['idRepas' => 3, 'disponible' => '1', 'retour' => 'gestion']);
 

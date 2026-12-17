@@ -187,10 +187,13 @@ foreach ($repasCarte as $unRepas) {
     </dialog>
 
     <?php
-    // Fenêtre « Espace gérant » (seulement si le gérant n'est pas déjà connecté)
-    if (!$estAdmin) {
+    // Fenêtre « Espace gérant » : écrite seulement quand elle est demandée (lien ?connexion=1
+    // ou mot de passe faux). La carte vue par les clients ne contient donc aucun champ
+    // mot de passe : sinon les robots anti-hameçonnage (Google Safe Browsing) peuvent
+    // prendre la page d'accueil pour une fausse page de connexion et la classer « Dangereux ».
+    if ($ouvrirConnexion) {
         echo '
-    <dialog class="fenetreConnexion" id="fenetreConnexion" aria-labelledby="titreConnexion"' . ($ouvrirConnexion ? ' data-ouvrir' : '') . '>
+    <dialog class="fenetreConnexion" id="fenetreConnexion" aria-labelledby="titreConnexion" data-ouvrir>
         <form class="formulaireConnexion" action="php/BDD/connexionAdmin.php" method="post">
             <h2 class="formulaireTitre" id="titreConnexion">Espace gérant</h2>
             <p class="formulaireAide">Saisissez votre mot de passe pour afficher les boutons de gestion sur la carte.</p>

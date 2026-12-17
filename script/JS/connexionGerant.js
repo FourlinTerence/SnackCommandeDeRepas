@@ -2,21 +2,21 @@
 // connexionGerant.js — fenêtre « Espace gérant » sur la carte (index.php)
 //
 // Le lien « Espace gérant » en bas de page mène à index.php?connexion=1.
-//   - Sur la carte, ce script intercepte le clic et ouvre directement la
-//     fenêtre, sans recharger la page.
-//   - Depuis une autre page (panier...), le lien charge la carte, et PHP
-//     ajoute data-ouvrir sur la fenêtre : ce script l'ouvre au chargement.
-//     C'est aussi le cas après un mot de passe faux (message d'erreur affiché).
+// PHP n'écrit la fenêtre (et son champ mot de passe) QUE dans ce cas, ou après
+// un mot de passe faux : la carte vue par les clients ne contient aucun champ
+// mot de passe (sinon Google Safe Browsing peut classer le site « Dangereux »).
+//   - Sur la carte normale, il n'y a pas de fenêtre : le lien recharge la carte
+//     avec ?connexion=1.
+//   - La fenêtre écrite par PHP porte data-ouvrir : ce script l'ouvre au chargement.
 //
 // La vérification du mot de passe se fait uniquement côté serveur
 // (php/BDD/connexionAdmin.php). Ce script ne gère que l'affichage.
-// Quand le gérant est connecté, PHP n'écrit pas la fenêtre : on ne fait rien.
 // ============================================================
 
 document.addEventListener("DOMContentLoaded", function () {
     const fenetre = document.getElementById("fenetreConnexion");
     if (!fenetre) {
-        return; // gérant déjà connecté
+        return; // fenêtre non demandée, ou gérant déjà connecté
     }
 
     const champMotDePasse = document.getElementById("motDePasse");
@@ -27,11 +27,11 @@ document.addEventListener("DOMContentLoaded", function () {
         champMotDePasse.focus();
     }
 
-    // clic sur le lien discret du pied de page
+    // fenêtre fermée puis lien du pied de page touché à nouveau : on la rouvre sans recharger
     const lien = document.getElementById("lienGerant");
     if (lien) {
         lien.addEventListener("click", function (evenement) {
-            evenement.preventDefault(); // on reste sur la page, pas de rechargement
+            evenement.preventDefault();
             ouvrirConnexion();
         });
     }
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
         fenetre.close();
     });
 
-    // fenêtre demandée par PHP (lien depuis une autre page, ou mot de passe faux)
+    // fenêtre demandée par PHP (lien « Espace gérant », ou mot de passe faux)
     if (fenetre.hasAttribute("data-ouvrir")) {
         ouvrirConnexion();
         // on retire ?connexion=1 de l'adresse : un rechargement ne rouvrira pas la fenêtre
