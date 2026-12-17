@@ -1,6 +1,6 @@
 <?php
 // Outils des tests de régression : mini-navigateur, base de test et vérifications.
-// Les tests eux-mêmes sont dans tests/regression.php (voir docs/08-tests.md).
+// Les tests eux-mêmes sont dans tests/regression.php (voir docs/07-cahier-de-recette.md).
 
 // ============================================================
 // Résultats d'un test

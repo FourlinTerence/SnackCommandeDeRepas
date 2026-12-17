@@ -1,5 +1,5 @@
 <?php
-// Outils de sécurité (méthodes statiques, voir docs/07-modelisation.md)
+// Outils de sécurité (méthodes statiques, voir docs/08-modelisation.md)
 
 class Securite
 {

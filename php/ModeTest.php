@@ -1,6 +1,6 @@
 <?php
 // Mode test (méthodes statiques) : utilisé UNIQUEMENT par les tests de régression
-// (tests/regression.php, voir docs/08-tests.md).
+// (tests/regression.php, voir docs/07-cahier-de-recette.md).
 //
 // Pendant les tests, chaque requête envoyée par le script porte l'en-tête
 // « X-Test-Regression » avec un jeton aléatoire, écrit dans tests/.jeton-test

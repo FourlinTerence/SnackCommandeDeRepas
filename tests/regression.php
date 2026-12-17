@@ -1,12 +1,12 @@
 <?php
 // ============================================================
-// Tests de régression du Snack Ti Payet (voir docs/08-tests.md)
+// Tests de régression du Snack Ti Payet (voir docs/07-cahier-de-recette.md)
 //
 // Lancement (XAMPP : Apache et MySQL démarrés), depuis le dossier du projet :
 //     C:\xampp\php\php.exe tests\regression.php
 //
 // Options :
-//     --filtre=CA-06       lance seulement les tests dont le nom contient « CA-06 »
+//     --filtre=R-19        lance seulement les tests dont le nom contient « R-19 » (ou « CA-06 »...)
 //     --url=http://...     adresse du site en local (par défaut : http://localhost/<dossier du projet>/)
 //     --garder-base        ne supprime pas la base de test à la fin (pour l'examiner dans phpMyAdmin)
 //
@@ -14,7 +14,9 @@
 // test : vos repas et vos commandes ne sont jamais touchés.
 //
 // AJOUTER UN TEST (nouvelle fonctionnalité) : copier un bloc « test(...) » ci-dessous,
-// dans la bonne rubrique, puis relancer le script. Chaque test repart d'une base neuve.
+// dans la bonne rubrique, lui donner le numéro de recette suivant (R-68, R-69...),
+// ajouter la même ligne dans le cahier de recette (docs/07-cahier-de-recette.md),
+// puis relancer le script. Chaque test repart d'une base neuve.
 // ============================================================
 
 if (PHP_SAPI !== 'cli') {
@@ -130,7 +132,7 @@ function test($nom, callable $fonction)
 rubrique("Qualité du code");
 // ============================================================
 
-test("Aucune erreur de syntaxe dans les fichiers PHP", function () use ($racineProjet) {
+test("R-01 · Aucune erreur de syntaxe dans les fichiers PHP", function () use ($racineProjet) {
     $fichiers = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($racineProjet, FilesystemIterator::SKIP_DOTS));
     $chemins = [];
     foreach ($fichiers as $fichier) {
@@ -146,7 +148,7 @@ test("Aucune erreur de syntaxe dans les fichiers PHP", function () use ($racineP
     verifier($code === 0 && empty($erreurs), "Erreur de syntaxe :\n        " . implode("\n        ", $erreurs ?: $sortie));
 });
 
-test("Aucune erreur de syntaxe dans les fichiers JavaScript", function () use ($racineProjet) {
+test("R-02 · Aucune erreur de syntaxe dans les fichiers JavaScript", function () use ($racineProjet) {
     exec('node --version 2>&1', $version, $code);
     if ($code !== 0) {
         throw new TestIgnore("Node.js n'est pas installé.");
@@ -160,12 +162,12 @@ test("Aucune erreur de syntaxe dans les fichiers JavaScript", function () use ($
 rubrique("Mode test");
 // ============================================================
 
-test("Les tests utilisent la base de test", function () {
+test("R-03 · Les tests utilisent la base de test", function () {
     BaseTest::executer("INSERT INTO repas (Nom_Repas, Prix, Disponible, Affiche_Carte) VALUES ('Plat témoin des tests', 1, 1, 1)");
     verifierContient(client()->get('index.php'), 'Plat témoin des tests', "Le site n'utilise pas la base de test.");
 });
 
-test("Sans le jeton du mode test, le site garde la vraie base", function () {
+test("R-04 · Sans le jeton du mode test, le site garde la vraie base", function () {
     BaseTest::executer("INSERT INTO repas (Nom_Repas, Prix, Disponible, Affiche_Carte) VALUES ('Plat témoin des tests', 1, 1, 1)");
     $visiteur = client();
     $visiteur->modeTest = false;
@@ -178,7 +180,7 @@ test("Sans le jeton du mode test, le site garde la vraie base", function () {
 rubrique("Sécurité");
 // ============================================================
 
-test("Les fichiers internes sont introuvables depuis le navigateur (404)", function () {
+test("R-05 · Les fichiers internes sont introuvables depuis le navigateur (404)", function () {
     $fichiers = [
         'php/BDD/config.php', 'php/BDD/config.exemple.php', 'php/BDD/connexionbdd.php',
         'php/BDD/GestionRepas.php', 'php/BDD/GestionCommandes.php', 'php/BDD/GestionAdministrateur.php',
@@ -196,11 +198,11 @@ test("Les fichiers internes sont introuvables depuis le navigateur (404)", funct
     verifier(empty($visibles), "Fichiers accessibles : " . implode(', ', $visibles));
 });
 
-test("Le dossier des photos ne liste pas son contenu", function () {
+test("R-06 · Le dossier des photos ne liste pas son contenu", function () {
     verifierStatut(403, client()->get('images/repas/'));
 });
 
-test("Les en-têtes de sécurité sont envoyés", function () {
+test("R-07 · Les en-têtes de sécurité sont envoyés", function () {
     $page = client()->get('index.php');
     $attendus = [
         'x-content-type-options' => 'nosniff',
@@ -214,7 +216,7 @@ test("Les en-têtes de sécurité sont envoyés", function () {
     verifier(!isset($page->entetes['x-powered-by']), "L'en-tête X-Powered-By révèle la version de PHP.");
 });
 
-test("Le cookie de session est protégé (HttpOnly, SameSite=Strict)", function () {
+test("R-08 · Le cookie de session est protégé (HttpOnly, SameSite=Strict)", function () {
     $page = client()->get('index.php');
     $cookie = implode("\n", $page->cookies);
     verifierContient($cookie, 'SnackTiPayet=', "Pas de cookie de session.");
@@ -222,14 +224,14 @@ test("Le cookie de session est protégé (HttpOnly, SameSite=Strict)", function 
     verifier(stripos($cookie, 'samesite=strict') !== false, "Cookie de session sans SameSite=Strict.");
 });
 
-test("Un identifiant de session inventé est remplacé", function () {
+test("R-09 · Un identifiant de session inventé est remplacé", function () {
     $visiteur = client();
     $visiteur->imposerCookie('SnackTiPayet', 'sessioninventeeparunpirate123');
     $visiteur->get('index.php');
     verifier($visiteur->cookie('SnackTiPayet') !== 'sessioninventeeparunpirate123', "Le site accepte un identifiant de session imposé.");
 });
 
-test("Un nom de plat contenant du HTML est affiché sans être exécuté", function () {
+test("R-10 · Un nom de plat contenant du HTML est affiché sans être exécuté", function () {
     BaseTest::executer("INSERT INTO repas (Nom_Repas, Description, Prix, Disponible, Affiche_Carte) VALUES ('<script>alert(1)</script>', '<img src=x onerror=alert(2)>', 5, 1, 1)");
     $page = client()->get('index.php');
     verifierNeContientPas($page, '<script>alert(1)</script>', "Faille XSS : le nom du plat n'est pas échappé.");
@@ -241,7 +243,7 @@ test("Un nom de plat contenant du HTML est affiché sans être exécuté", funct
 rubrique("CA-01 à CA-04 · Carte du jour");
 // ============================================================
 
-test("CA-01 · Les plats du jour s'affichent avec nom, prix et photo", function () {
+test("R-11 · CA-01 · Les plats du jour s'affichent avec nom, prix et photo", function () {
     $page = client()->get('index.php');
     verifierStatut(200, $page);
     foreach (['Cari camarons' => '11,00 €', 'Rougail saucisse' => '9,00 €', 'Cari crevettes' => '10,50 €'] as $nom => $prix) {
@@ -251,24 +253,24 @@ test("CA-01 · Les plats du jour s'affichent avec nom, prix et photo", function 
     verifierContient($page, 'src="images/repas/cari-camarons.webp"');
 });
 
-test("CA-01 · Les repas retirés de la carte ne s'affichent pas", function () {
+test("R-12 · CA-01 · Les repas retirés de la carte ne s'affichent pas", function () {
     $page = client()->get('index.php');
     verifierNeContientPas($page, 'Poulet persillade');
     verifierNeContientPas($page, 'Quiche');
 });
 
-test("CA-01 · Message quand aucun repas n'est à la carte", function () {
+test("R-13 · CA-01 · Message quand aucun repas n'est à la carte", function () {
     BaseTest::executer("UPDATE repas SET Affiche_Carte = 0");
     verifierContient(client()->get('index.php'), 'Pas de repas à la carte');
 });
 
-test("CA-02 · Un plat épuisé reste affiché, bouton bloqué", function () {
+test("R-14 · CA-02 · Un plat épuisé reste affiché, bouton bloqué", function () {
     $page = client()->get('index.php');
     verifier((bool) preg_match('#id="repas-3".*?Indisponible.*?disabled>\s*Épuisé#s', $page->corps), "Cari crevettes devrait être « Indisponible » avec le bouton « Épuisé » désactivé.");
     verifier(!isset(donneesCarte($page)[3]), "Un plat épuisé ne doit pas pouvoir s'ouvrir dans la fenêtre de détail.");
 });
 
-test("CA-03 · La fenêtre de détail reçoit description, allergènes et options", function () {
+test("R-15 · CA-03 · La fenêtre de détail reçoit description, allergènes et options", function () {
     $donnees = donneesCarte(client()->get('index.php'));
     verifierEgal('Cari camarons', $donnees[1]['nom'] ?? null, "Nom du plat");
     verifierEgal(11, $donnees[1]['prix'] ?? null, "Prix du plat");
@@ -277,7 +279,7 @@ test("CA-03 · La fenêtre de détail reçoit description, allergènes et option
     verifierEgal(['Avec piment', 'Sans piment'], $donnees[1]['options'], "Options du cari camarons");
 });
 
-test("CA-04 · Aucune boisson n'est proposée en ligne", function () {
+test("R-16 · CA-04 · Aucune boisson n'est proposée en ligne", function () {
     $page = client()->get('index.php');
     foreach (donneesCarte($page) as $repas) {
         foreach ($repas['options'] as $option) {
@@ -287,7 +289,7 @@ test("CA-04 · Aucune boisson n'est proposée en ligne", function () {
     verifierContient($page, 'Boissons en vente sur place');
 });
 
-test("CA-17 · Un client ne voit aucun bouton de gestion", function () {
+test("R-17 · CA-17 · Un client ne voit aucun bouton de gestion", function () {
     $page = client()->get('index.php');
     verifierNeContientPas($page, 'Mode administrateur');
     verifierNeContientPas($page, 'majDisponibilite.php');
@@ -299,7 +301,7 @@ test("CA-17 · Un client ne voit aucun bouton de gestion", function () {
 rubrique("CA-05 à CA-10 · Panier et commande");
 // ============================================================
 
-test("CA-05 · La page panier contient le formulaire et le rappel du paiement", function () {
+test("R-18 · CA-05 · La page panier contient le formulaire et le rappel du paiement", function () {
     $page = client()->get('panier.php');
     verifierStatut(200, $page);
     foreach (['name="nom"', 'name="prenom"', 'name="telephone"', 'name="panier"', 'name="siteWeb"', 'id="boutonValider"', 'espèces uniquement', 'script/JS/pagePanier.js'] as $morceau) {
@@ -307,7 +309,7 @@ test("CA-05 · La page panier contient le formulaire et le rappel du paiement", 
     }
 });
 
-test("CA-06 · Une commande valide est enregistrée", function () {
+test("R-19 · CA-06 · Une commande valide est enregistrée", function () {
     $client = client();
     $reponse = commander($client, [[1, 'Sans piment', 2], [2, 'Avec piment', 1]]);
     verifierRedirection('confirmation.php', $reponse);
@@ -325,25 +327,25 @@ test("CA-06 · Une commande valide est enregistrée", function () {
     verifierEgal(['Nom_Repas' => 'Cari camarons', 'Quantite' => 2, 'Option_Choisie' => 'Sans piment', 'Prix_Unitaire' => '11.00'], $lignes[0], "Première ligne");
 });
 
-test("CA-06 · Le créneau du soir est enregistré", function () {
+test("R-20 · CA-06 · Le créneau du soir est enregistré", function () {
     commander(client('soir'), [[2, 'Sans piment', 1]]);
     verifierEgal('soir', BaseTest::valeur("SELECT Creneau FROM commande ORDER BY ID_Commande DESC LIMIT 1"), "Créneau");
 });
 
-test("CA-06 · Les numéros +262 et +33 sont acceptés", function () {
+test("R-21 · CA-06 · Les numéros +262 et +33 sont acceptés", function () {
     foreach (['+262 692 11 22 33', '+33 6 12 34 56 78'] as $numero) {
         verifierRedirection('confirmation.php', commander(client(), [[2, 'Sans piment', 1]], ['telephone' => $numero]), "Numéro " . $numero . " refusé");
     }
 });
 
-test("CA-06 · Le prix envoyé par le navigateur est ignoré", function () {
+test("R-22 · CA-06 · Le prix envoyé par le navigateur est ignoré", function () {
     $client = client();
     $panier = json_encode([['idRepas' => 1, 'option' => 'Avec piment', 'quantite' => 1, 'prix' => 0.01, 'nom' => 'Gratuit']]);
     commander($client, [], ['panier' => $panier]);
     verifierEgal('11.00', BaseTest::valeur("SELECT Total FROM commande ORDER BY ID_Commande DESC LIMIT 1"), "Le total doit venir de la base");
 });
 
-test("CA-09 · L'écran de confirmation récapitule la commande", function () {
+test("R-23 · CA-09 · L'écran de confirmation récapitule la commande", function () {
     $client = client();
     $page = $client->suivre(commander($client, [[1, 'Sans piment', 2], [2, 'Avec piment', 1]]));
     $id = BaseTest::valeur("SELECT MAX(ID_Commande) FROM commande");
@@ -356,18 +358,18 @@ test("CA-09 · L'écran de confirmation récapitule la commande", function () {
     verifierContient($page, 'script/JS/confirmation.js', "Le panier du navigateur ne serait pas vidé.");
 });
 
-test("CA-09 · Sans commande, la confirmation renvoie vers la carte", function () {
+test("R-24 · CA-09 · Sans commande, la confirmation renvoie vers la carte", function () {
     verifierRedirection('index.php', client()->get('confirmation.php'));
 });
 
-test("CA-09 · Une commande supprimée par le gérant n'est plus affichée", function () {
+test("R-25 · CA-09 · Une commande supprimée par le gérant n'est plus affichée", function () {
     $client = client();
     commander($client, [[2, 'Sans piment', 1]]);
     BaseTest::executer("DELETE FROM commande");
     verifierRedirection('index.php', $client->get('confirmation.php'));
 });
 
-test("CA-07 · Champs vides : la commande est refusée avec un message par champ", function () {
+test("R-26 · CA-07 · Champs vides : la commande est refusée avec un message par champ", function () {
     $client = client();
     $reponse = commander($client, [[1, 'Sans piment', 1]], ['nom' => '', 'prenom' => '  ', 'telephone' => '']);
     verifierRedirection('panier.php', $reponse);
@@ -378,7 +380,7 @@ test("CA-07 · Champs vides : la commande est refusée avec un message par champ
     verifierEgal(2, BaseTest::valeur("SELECT COUNT(*) FROM commande"), "Aucune commande ne doit être ajoutée");
 });
 
-test("CA-07 · Nom avec chiffres et téléphone invalide sont refusés", function () {
+test("R-27 · CA-07 · Nom avec chiffres et téléphone invalide sont refusés", function () {
     $client = client();
     $page = $client->suivre(commander($client, [[1, 'Sans piment', 1]], ['nom' => 'R2D2', 'telephone' => '12345']));
     verifierContient($page, 'Le nom ne doit contenir que des lettres');
@@ -387,7 +389,7 @@ test("CA-07 · Nom avec chiffres et téléphone invalide sont refusés", functio
     verifierEgal(2, BaseTest::valeur("SELECT COUNT(*) FROM commande"), "Aucune commande ne doit être ajoutée");
 });
 
-test("CA-07 · Panier vide, illisible ou quantités hors limites refusés", function () {
+test("R-28 · CA-07 · Panier vide, illisible ou quantités hors limites refusés", function () {
     $cas = [
         'panier vide' => json_encode([]),
         'JSON illisible' => '{pas du json',
@@ -403,7 +405,7 @@ test("CA-07 · Panier vide, illisible ou quantités hors limites refusés", func
     verifierEgal(2, BaseTest::valeur("SELECT COUNT(*) FROM commande"), "Aucune commande ne doit être ajoutée");
 });
 
-test("CA-08 · Hors créneau, la commande est refusée et les horaires affichés", function () {
+test("R-29 · CA-08 · Hors créneau, la commande est refusée et les horaires affichés", function () {
     $client = client('ferme');
     $panier = $client->get('panier.php');
     verifierContient($panier, 'Commandes fermées');
@@ -414,13 +416,13 @@ test("CA-08 · Hors créneau, la commande est refusée et les horaires affichés
     verifierEgal(2, BaseTest::valeur("SELECT COUNT(*) FROM commande"), "Aucune commande ne doit être ajoutée");
 });
 
-test("CA-08 · La carte affiche l'état des commandes", function () {
+test("R-30 · CA-08 · La carte affiche l'état des commandes", function () {
     verifierContient(client('midi')->get('index.php'), "Commandes ouvertes jusqu'à 11 h");
     verifierContient(client('soir')->get('index.php'), "Commandes ouvertes jusqu'à 19 h");
     verifierContient(client('ferme')->get('index.php'), 'Commandes fermées');
 });
 
-test("CA-10 · Un plat épuisé juste avant la validation bloque la commande", function () {
+test("R-31 · CA-10 · Un plat épuisé juste avant la validation bloque la commande", function () {
     $client = client();
     $page = $client->suivre(commander($client, [[2, 'Sans piment', 1], [3, 'Avec piment', 1]]));
     verifierContient($page, 'vient d&#039;être épuisé');
@@ -428,28 +430,28 @@ test("CA-10 · Un plat épuisé juste avant la validation bloque la commande", f
     verifierEgal(3, BaseTest::valeur("SELECT COUNT(*) FROM ligne_commande"), "Aucune ligne ne doit être ajoutée");
 });
 
-test("CA-10 · Un plat retiré de la carte ou une option inconnue bloquent la commande", function () {
+test("R-32 · CA-10 · Un plat retiré de la carte ou une option inconnue bloquent la commande", function () {
     $client = client();
     verifierContient($client->suivre(commander($client, [[4, '', 1]])), 'plus à la carte');
     verifierContient($client->suivre(commander($client, [[1, 'Piment extra fort', 1]])), 'n&#039;existe plus');
     verifierEgal(2, BaseTest::valeur("SELECT COUNT(*) FROM commande"), "Aucune commande ne doit être ajoutée");
 });
 
-test("Sécurité · Commande sans jeton anti-CSRF refusée", function () {
+test("R-33 · Sécurité · Commande sans jeton anti-CSRF refusée", function () {
     $client = client();
     $page = $client->suivre(commander($client, [[1, 'Sans piment', 1]], ['jeton' => 'faux']));
     verifierContient($page, 'La page a expiré');
     verifierEgal(2, BaseTest::valeur("SELECT COUNT(*) FROM commande"), "Aucune commande ne doit être ajoutée");
 });
 
-test("Sécurité · Champ piège rempli (robot) : commande refusée", function () {
+test("R-34 · Sécurité · Champ piège rempli (robot) : commande refusée", function () {
     $client = client();
     $page = $client->suivre(commander($client, [[1, 'Sans piment', 1]], ['siteWeb' => 'http://spam.example']));
     verifierContient($page, "n&#039;a pas pu être envoyée");
     verifierEgal(2, BaseTest::valeur("SELECT COUNT(*) FROM commande"), "Aucune commande ne doit être ajoutée");
 });
 
-test("Sécurité · Au-delà de 6 commandes en 15 minutes, la 7e est refusée", function () {
+test("R-35 · Sécurité · Au-delà de 6 commandes en 15 minutes, la 7e est refusée", function () {
     $client = client();
     for ($numero = 1; $numero <= 6; $numero++) {
         verifierRedirection('confirmation.php', commander($client, [[2, 'Sans piment', 1]]), "Commande n° " . $numero . " refusée à tort");
@@ -458,7 +460,7 @@ test("Sécurité · Au-delà de 6 commandes en 15 minutes, la 7e est refusée", 
     verifierEgal(8, BaseTest::valeur("SELECT COUNT(*) FROM commande"), "2 commandes de départ + 6");
 });
 
-test("RGPD · Les commandes de plus de 30 jours sont effacées", function () {
+test("R-36 · RGPD · Les commandes de plus de 30 jours sont effacées", function () {
     BaseTest::executer("UPDATE commande SET Date_Commande = NOW() - INTERVAL 31 DAY WHERE ID_Commande = 1");
     commander(client(), [[2, 'Sans piment', 1]]);
     verifierEgal(0, BaseTest::valeur("SELECT COUNT(*) FROM commande WHERE ID_Commande = 1"), "La vieille commande devrait être supprimée");
@@ -469,12 +471,12 @@ test("RGPD · Les commandes de plus de 30 jours sont effacées", function () {
 rubrique("CA-15 à CA-18 · Connexion du gérant");
 // ============================================================
 
-test("CA-15 · Le lien « Espace gérant » ouvre la fenêtre de connexion", function () {
+test("R-37 · CA-15 · Le lien « Espace gérant » ouvre la fenêtre de connexion", function () {
     $page = client()->get('index.php?connexion=1');
     verifierContient($page, 'id="fenetreConnexion" aria-labelledby="titreConnexion" data-ouvrir');
 });
 
-test("CA-15 · Le bon mot de passe active le mode administrateur", function () {
+test("R-38 · CA-15 · Le bon mot de passe active le mode administrateur", function () {
     $gerant = client();
     $jeton = jetonDe($gerant->get('index.php'));
     $sessionAvant = $gerant->cookie('SnackTiPayet');
@@ -488,7 +490,7 @@ test("CA-15 · Le bon mot de passe active le mode administrateur", function () {
     verifierContient($page, 'Se déconnecter');
 });
 
-test("CA-16 · Un mauvais mot de passe est refusé", function () {
+test("R-39 · CA-16 · Un mauvais mot de passe est refusé", function () {
     $visiteur = client();
     $jeton = jetonDe($visiteur->get('index.php'));
     $reponse = $visiteur->post('php/BDD/connexionAdmin.php', ['jeton' => $jeton, 'motDePasse' => "' OR '1'='1"]);
@@ -499,7 +501,7 @@ test("CA-16 · Un mauvais mot de passe est refusé", function () {
     verifierEgal(1, BaseTest::valeur("SELECT COUNT(*) FROM tentative_connexion"), "La tentative doit être comptée");
 });
 
-test("CA-16 · Après 5 erreurs, même le bon mot de passe est bloqué", function () {
+test("R-40 · CA-16 · Après 5 erreurs, même le bon mot de passe est bloqué", function () {
     $visiteur = client();
     for ($essai = 1; $essai <= 5; $essai++) {
         $jeton = jetonDe($visiteur->get('index.php'));
@@ -511,7 +513,7 @@ test("CA-16 · Après 5 erreurs, même le bon mot de passe est bloqué", functio
     verifierNeContientPas($page, 'Mode administrateur');
 });
 
-test("CA-16 · Connexion sans jeton anti-CSRF refusée", function () {
+test("R-41 · CA-16 · Connexion sans jeton anti-CSRF refusée", function () {
     $visiteur = client();
     $visiteur->get('index.php');
     $page = $visiteur->postEtSuivre('php/BDD/connexionAdmin.php', ['jeton' => 'faux', 'motDePasse' => MOT_DE_PASSE_PROVISOIRE]);
@@ -519,7 +521,7 @@ test("CA-16 · Connexion sans jeton anti-CSRF refusée", function () {
     verifierNeContientPas($page, 'Mode administrateur');
 });
 
-test("CA-18 · La déconnexion ramène au mode client", function () {
+test("R-42 · CA-18 · La déconnexion ramène au mode client", function () {
     $gerant = gerantConnecte();
     $reponse = actionGerant($gerant, 'deconnexionAdmin.php', [], 'index.php');
     verifierRedirection('index.php', $reponse);
@@ -527,7 +529,7 @@ test("CA-18 · La déconnexion ramène au mode client", function () {
     verifierRedirection('index.php?connexion=1', $gerant->get('gestionRepas.php'));
 });
 
-test("CA-18 · Déconnexion sans jeton refusée (lien piégé)", function () {
+test("R-43 · CA-18 · Déconnexion sans jeton refusée (lien piégé)", function () {
     $gerant = gerantConnecte();
     verifierStatut(403, $gerant->post('php/BDD/deconnexionAdmin.php', []));
     verifierContient($gerant->get('index.php'), 'Mode administrateur', "Le gérant ne doit pas être déconnecté.");
@@ -564,7 +566,7 @@ function empreinteBase()
     ]);
 }
 
-test("CA-17 · Sans connexion, chaque action du gérant répond 403 et ne change rien", function () {
+test("R-44 · CA-17 · Sans connexion, chaque action du gérant répond 403 et ne change rien", function () {
     $avant = empreinteBase();
     $visiteur = client();
     $jeton = jetonDe($visiteur->get('index.php')); // même avec un jeton valide de client
@@ -574,7 +576,7 @@ test("CA-17 · Sans connexion, chaque action du gérant répond 403 et ne change
     verifierEgal($avant, empreinteBase(), "La base a été modifiée");
 });
 
-test("CA-17 · Connecté mais sans le bon jeton (attaque CSRF) : 403", function () {
+test("R-45 · CA-17 · Connecté mais sans le bon jeton (attaque CSRF) : 403", function () {
     $avant = empreinteBase();
     $gerant = gerantConnecte();
     foreach (actionsReservees() as $script => $champs) {
@@ -583,7 +585,7 @@ test("CA-17 · Connecté mais sans le bon jeton (attaque CSRF) : 403", function 
     verifierEgal($avant, empreinteBase(), "La base a été modifiée");
 });
 
-test("CA-17 · Les pages du gérant renvoient vers la connexion", function () {
+test("R-46 · CA-17 · Les pages du gérant renvoient vers la connexion", function () {
     verifierRedirection('index.php?connexion=1', client()->get('gestionRepas.php'));
     verifierRedirection('index.php?connexion=1', client()->get('commandesDuJour.php'));
     verifierStatut(403, client()->get('php/BDD/nombreCommandes.php'));
@@ -593,7 +595,7 @@ test("CA-17 · Les pages du gérant renvoient vers la connexion", function () {
 rubrique("CA-11 · Fiches repas");
 // ============================================================
 
-test("CA-11 · Créer un repas (options sans doublon, allergènes), hors carte au départ", function () {
+test("R-47 · CA-11 · Créer un repas (options sans doublon, allergènes), hors carte au départ", function () {
     $gerant = gerantConnecte();
     $reponse = actionGerant($gerant, 'enregistrementRepas.php', [
         'nom' => 'Cari poulet',
@@ -618,7 +620,7 @@ test("CA-11 · Créer un repas (options sans doublon, allergènes), hors carte a
     verifierNeContientPas(client()->get('index.php'), 'Cari poulet', "Le nouveau repas ne doit pas encore être à la carte.");
 });
 
-test("CA-11 · Mettre un repas à la carte avec « + », puis le retirer", function () {
+test("R-48 · CA-11 · Mettre un repas à la carte avec « + », puis le retirer", function () {
     $gerant = gerantConnecte();
     verifierRedirection('gestionRepas.php', actionGerant($gerant, 'majAfficheCarte.php', ['idRepas' => 4, 'afficheCarte' => '1', 'retour' => 'gestion']));
     verifierContient($gerant->get('gestionRepas.php'), 'est à la carte du jour');
@@ -629,7 +631,7 @@ test("CA-11 · Mettre un repas à la carte avec « + », puis le retirer", funct
     verifier((bool) preg_match('#Poulet persillade.*?Retiré#s', $gerant->get('gestionRepas.php')->corps), "Le repas doit apparaître « Retiré » dans la gestion.");
 });
 
-test("CA-11 · Modifier un repas met la carte à jour immédiatement", function () {
+test("R-49 · CA-11 · Modifier un repas met la carte à jour immédiatement", function () {
     $gerant = gerantConnecte();
     verifierContient($gerant->get('gestionRepas.php?id=2'), 'value="Rougail saucisse"', "Le formulaire doit être prérempli.");
 
@@ -644,7 +646,7 @@ test("CA-11 · Modifier un repas met la carte à jour immédiatement", function 
     verifierContient($carte, 'Nouvelle recette.');
 });
 
-test("CA-11 · Saisies invalides refusées avec un message", function () {
+test("R-50 · CA-11 · Saisies invalides refusées avec un message", function () {
     $gerant = gerantConnecte();
     $reponse = actionGerant($gerant, 'enregistrementRepas.php', [
         'nom' => '', 'prix' => 'abc', 'description' => str_repeat('x', 256), 'options' => 'a,b,c,d,e,f,g',
@@ -657,13 +659,13 @@ test("CA-11 · Saisies invalides refusées avec un message", function () {
     verifierEgal(5, BaseTest::valeur("SELECT COUNT(*) FROM repas"), "Aucun repas ne doit être ajouté");
 });
 
-test("CA-11 · Modifier un repas qui n'existe plus", function () {
+test("R-51 · CA-11 · Modifier un repas qui n'existe plus", function () {
     $gerant = gerantConnecte();
     $page = $gerant->suivre(actionGerant($gerant, 'enregistrementRepas.php', ['idRepas' => 999, 'nom' => 'Fantôme', 'prix' => '1']));
     verifierContient($page, "Ce repas n&#039;existe plus.");
 });
 
-test("CA-11 · Photo : une vraie image est enregistrée, puis effacée avec le repas", function () use ($racineProjet) {
+test("R-52 · CA-11 · Photo : une vraie image est enregistrée, puis effacée avec le repas", function () use ($racineProjet) {
     $gerant = gerantConnecte();
     $fichier = fichierPng();
     actionGerant($gerant, 'enregistrementRepas.php', [
@@ -682,7 +684,7 @@ test("CA-11 · Photo : une vraie image est enregistrée, puis effacée avec le r
     verifier(!is_file($racineProjet . '/' . $repas['Image']), "La photo doit être effacée avec le repas.");
 });
 
-test("CA-11 · Photo : un faux fichier image (texte, PHP) est refusé", function () {
+test("R-53 · CA-11 · Photo : un faux fichier image (texte, PHP) est refusé", function () {
     $gerant = gerantConnecte();
     foreach (['texte.jpg' => 'Ceci n\'est pas une image', 'pirate.png' => '<?php echo "piraté"; ?>'] as $nomFichier => $contenu) {
         $fichier = fichierTexte($contenu);
@@ -695,7 +697,7 @@ test("CA-11 · Photo : un faux fichier image (texte, PHP) est refusé", function
     verifierEgal(0, BaseTest::valeur("SELECT COUNT(*) FROM repas WHERE Nom_Repas = 'Plat piégé'"), "Aucun repas ne doit être ajouté");
 });
 
-test("CA-11 · Supprimer un repas garde les commandes déjà passées", function () {
+test("R-54 · CA-11 · Supprimer un repas garde les commandes déjà passées", function () {
     // sans photo : la vraie photo du projet (images/repas/cari-camarons.webp) ne doit pas être effacée
     BaseTest::executer("UPDATE repas SET Image = NULL WHERE ID_Repas = 1");
     $gerant = gerantConnecte();
@@ -709,7 +711,7 @@ test("CA-11 · Supprimer un repas garde les commandes déjà passées", function
 rubrique("CA-12 · Disponibilité d'un plat");
 // ============================================================
 
-test("CA-12 · Passer un plat en indisponible le bloque aussitôt", function () {
+test("R-55 · CA-12 · Passer un plat en indisponible le bloque aussitôt", function () {
     $gerant = gerantConnecte();
     verifierRedirection('index.php', actionGerant($gerant, 'majDisponibilite.php', ['idRepas' => 1, 'disponible' => '0'], 'index.php'));
     $carte = client()->get('index.php');
@@ -719,14 +721,14 @@ test("CA-12 · Passer un plat en indisponible le bloque aussitôt", function () 
     verifierContient($client->suivre(commander($client, [[1, 'Sans piment', 1]])), 'vient d&#039;être épuisé');
 });
 
-test("CA-12 · Remettre un plat disponible depuis la gestion", function () {
+test("R-56 · CA-12 · Remettre un plat disponible depuis la gestion", function () {
     $gerant = gerantConnecte();
     verifierRedirection('gestionRepas.php', actionGerant($gerant, 'majDisponibilite.php', ['idRepas' => 3, 'disponible' => '1', 'retour' => 'gestion']));
     verifier(isset(donneesCarte(client()->get('index.php'))[3]), "Le cari crevettes doit pouvoir être choisi.");
     verifierRedirection('confirmation.php', commander(client(), [[3, 'Avec piment', 1]]));
 });
 
-test("CA-12 · Valeurs invalides refusées (400)", function () {
+test("R-57 · CA-12 · Valeurs invalides refusées (400)", function () {
     $gerant = gerantConnecte();
     verifierStatut(400, actionGerant($gerant, 'majDisponibilite.php', ['idRepas' => 1, 'disponible' => '2']));
     verifierStatut(400, actionGerant($gerant, 'majAfficheCarte.php', ['idRepas' => 'abc', 'afficheCarte' => '1']));
@@ -736,21 +738,21 @@ test("CA-12 · Valeurs invalides refusées (400)", function () {
 rubrique("Allergènes");
 // ============================================================
 
-test("Ajouter un allergène (première lettre en majuscule)", function () {
+test("R-58 · CA-11 · Ajouter un allergène (première lettre en majuscule)", function () {
     $gerant = gerantConnecte();
     $page = $gerant->suivre(actionGerant($gerant, 'insertionAllergene.php', ['nomAllergene' => 'kiwi']));
     verifierContient($page, 'a été ajouté');
     verifierEgal(1, BaseTest::valeur("SELECT COUNT(*) FROM allergene WHERE Nom_Allergene = 'Kiwi'"), "Allergène « Kiwi »");
 });
 
-test("Un allergène en double ou vide est refusé", function () {
+test("R-59 · CA-11 · Un allergène en double ou vide est refusé", function () {
     $gerant = gerantConnecte();
     verifierContient($gerant->suivre(actionGerant($gerant, 'insertionAllergene.php', ['nomAllergene' => 'Gluten'])), 'existe déjà');
     verifierContient($gerant->suivre(actionGerant($gerant, 'insertionAllergene.php', ['nomAllergene' => '   '])), "Indiquez un nom d&#039;allergène");
     verifierEgal(14, BaseTest::valeur("SELECT COUNT(*) FROM allergene"), "Toujours 14 allergènes");
 });
 
-test("Supprimer un allergène : refusé s'il est utilisé par un repas", function () {
+test("R-60 · CA-11 · Supprimer un allergène : refusé s'il est utilisé par un repas", function () {
     $gerant = gerantConnecte();
     verifierContient($gerant->suivre(actionGerant($gerant, 'deleteAllergene.php', ['idAllergene' => 2])), 'utilisé par un repas');
     verifierEgal(1, BaseTest::valeur("SELECT COUNT(*) FROM allergene WHERE ID_Allergene = 2"), "Crustacés doit rester");
@@ -765,7 +767,7 @@ test("Supprimer un allergène : refusé s'il est utilisé par un repas", functio
 rubrique("CA-13 et CA-14 · Commandes du jour");
 // ============================================================
 
-test("CA-13 · Les commandes du jour s'affichent avec client, téléphone et plats", function () {
+test("R-61 · CA-13 · Les commandes du jour s'affichent avec client, téléphone et plats", function () {
     $page = gerantConnecte()->get('commandesDuJour.php');
     verifierStatut(200, $page);
     verifierContient($page, 'Jean-Charles Hoarau');
@@ -774,7 +776,7 @@ test("CA-13 · Les commandes du jour s'affichent avec client, téléphone et pla
     verifierContient($page, 'Total : <strong>31,00 €</strong>');
 });
 
-test("CA-13 · Une nouvelle commande apparaît (compteur JSON pour l'alerte)", function () {
+test("R-62 · CA-13 · Une nouvelle commande apparaît (compteur JSON pour l'alerte)", function () {
     $gerant = gerantConnecte();
     verifierEgal(['nombre' => 2, 'dernierId' => 2], json_decode($gerant->get('php/BDD/nombreCommandes.php')->corps, true), "Compteur avant");
 
@@ -783,14 +785,14 @@ test("CA-13 · Une nouvelle commande apparaît (compteur JSON pour l'alerte)", f
     verifierContient($gerant->get('commandesDuJour.php'), 'Marie-Josée Payet');
 });
 
-test("CA-13 · Les commandes des jours précédents ne s'affichent pas", function () {
+test("R-63 · CA-13 · Les commandes des jours précédents ne s'affichent pas", function () {
     BaseTest::executer("UPDATE commande SET Date_Commande = NOW() - INTERVAL 1 DAY WHERE ID_Commande = 2");
     $page = gerantConnecte()->get('commandesDuJour.php');
     verifierNeContientPas($page, 'Mylène Grondin');
     verifierContient($page, 'Jean-Charles Hoarau');
 });
 
-test("CA-14 · Marquer une commande « Retirée » puis « Non retirée »", function () {
+test("R-64 · CA-14 · Marquer une commande « Retirée » puis « Non retirée »", function () {
     $gerant = gerantConnecte();
     verifierRedirection('commandesDuJour.php', actionGerant($gerant, 'majStatutCommande.php', ['idCommande' => 1, 'statut' => 'retiree'], 'commandesDuJour.php'));
     verifierEgal('retiree', BaseTest::valeur("SELECT Statut FROM commande WHERE ID_Commande = 1"), "Statut");
@@ -799,7 +801,7 @@ test("CA-14 · Marquer une commande « Retirée » puis « Non retirée »", fun
     verifierStatut(400, actionGerant($gerant, 'majStatutCommande.php', ['idCommande' => 1, 'statut' => 'livree'], 'commandesDuJour.php'));
 });
 
-test("CA-14 · Supprimer une commande, puis toutes", function () {
+test("R-65 · CA-14 · Supprimer une commande, puis toutes", function () {
     $gerant = gerantConnecte();
     $page = $gerant->suivre(actionGerant($gerant, 'deleteCommande.php', ['idCommande' => 1], 'commandesDuJour.php'));
     verifierContient($page, 'Commande n° 1 supprimée.');
@@ -815,7 +817,7 @@ test("CA-14 · Supprimer une commande, puis toutes", function () {
 rubrique("Mot de passe du gérant");
 // ============================================================
 
-test("Changement refusé : mot de passe actuel faux, trop court, différent ou identique", function () {
+test("R-66 · Changement refusé : mot de passe actuel faux, trop court, différent ou identique", function () {
     $gerant = gerantConnecte();
     $cas = [
         'Le mot de passe actuel est incorrect.' => ['mauvais', 'NouveauMotDePasse1', 'NouveauMotDePasse1'],
@@ -834,7 +836,7 @@ test("Changement refusé : mot de passe actuel faux, trop court, différent ou i
     verifierEgal($hachageAvant, BaseTest::valeur("SELECT Mot_De_Passe FROM administrateur"), "Le mot de passe ne doit pas changer");
 });
 
-test("Changement réussi : l'ancien mot de passe ne marche plus, le nouveau oui", function () {
+test("R-67 · Changement réussi : l'ancien mot de passe ne marche plus, le nouveau oui", function () {
     $gerant = gerantConnecte();
     $nouveau = 'Test-Regression-' . bin2hex(random_bytes(4));
     $page = $gerant->suivre(actionGerant($gerant, 'majMotDePasse.php', [

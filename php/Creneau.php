@@ -1,5 +1,5 @@
 <?php
-// Créneaux de commande en ligne (méthodes statiques, voir docs/07-modelisation.md)
+// Créneaux de commande en ligne (méthodes statiques, voir docs/08-modelisation.md)
 //   midi : 9 h - 11 h
 //   soir : 16 h - 19 h (si CRENEAU_SOIR_ACTIF vaut true dans config.php)
 require_once __DIR__ . '/BDD/config.php';
