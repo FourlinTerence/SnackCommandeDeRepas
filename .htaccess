@@ -9,12 +9,12 @@ Options -Indexes
 # --- 2. Fichiers qui ne doivent JAMAIS être téléchargeables
 # Ils restent utilisables par PHP (include / require), mais une adresse tapée
 # dans le navigateur répond « page introuvable » (404).
-#   - .git, docs, maquettes, outils Figma : fichiers de travail
+#   - .git, docs, tests, maquettes, outils Figma : fichiers de travail
 #   - script/SQL : le script de la base contient le mot de passe provisoire
 #   - module : morceaux de page, ils ne fonctionnent pas seuls
 #   - config.php et les classes : identifiants de la base et code interne
-RedirectMatch 404 (?i)/(\.git|\.agents?|docs|figma-plugin|script/SQL|module)(/|$)
-RedirectMatch 404 (?i)/php/(Securite|Creneau|outils)\.php$
+RedirectMatch 404 (?i)/(\.git|\.agents?|docs|tests|figma-plugin|script/SQL|module)(/|$)
+RedirectMatch 404 (?i)/php/(Securite|Creneau|outils|ModeTest)\.php$
 RedirectMatch 404 (?i)/php/BDD/(config[^/]*|connexionbdd|Gestion[a-z]+)\.php$
 RedirectMatch 404 (?i)\.(sql|md|bak|log|ini)$
 

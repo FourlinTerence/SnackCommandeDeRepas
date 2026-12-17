@@ -190,12 +190,21 @@ classDiagram
         +texteHoraires()$ string
     }
 
+    class ModeTest {
+        <<utilitaire>>
+        +actif()$ bool
+        +nomBase()$ string
+        +creneauImpose()$ string
+    }
+
     GestionRepas --> MaConnexion : utilise
     GestionAllergenes --> MaConnexion : utilise
     GestionCommandes --> MaConnexion : utilise
     GestionAdministrateur --> MaConnexion : utilise
     GestionCommandes ..> Creneau : vérifie le créneau
     GestionCommandes ..> GestionRepas : vérifie la disponibilité
+    MaConnexion ..> ModeTest : base de test
+    Creneau ..> ModeTest : créneau imposé
 ```
 
 ### Rôle de chaque classe
@@ -209,6 +218,7 @@ classDiagram
 | **GestionAdministrateur** | `php/BDD/GestionAdministrateur.php` | Connexion du gérant (`password_verify`) et limitation des mots de passe faux. |
 | **Securite** | `php/Securite.php` | Méthodes statiques : session sécurisée, jeton CSRF, contrôle du mode administrateur (`exigerAdmin()` renvoie une erreur 403), `htmlspecialchars`. |
 | **Creneau** | `php/Creneau.php` | Méthodes statiques : horaires de commande (9 h–11 h, 16 h–19 h) et texte affiché quand les commandes sont fermées. |
+| **ModeTest** | `php/ModeTest.php` | Méthodes statiques utilisées **seulement par les tests de régression** (`tests/regression.php`) : avec le bon jeton secret et en local uniquement, le site lit la base `snack_ti_payet_test` et le créneau imposé par le test. Sans effet en ligne. Voir [08-tests.md](08-tests.md). |
 
 ### Hors du diagramme
 

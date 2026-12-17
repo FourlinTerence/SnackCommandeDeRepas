@@ -3,6 +3,7 @@
 //   midi : 9 h - 11 h
 //   soir : 16 h - 19 h (si CRENEAU_SOIR_ACTIF vaut true dans config.php)
 require_once __DIR__ . '/BDD/config.php';
+require_once __DIR__ . '/ModeTest.php';
 
 // En ligne (MODE_DEVELOPPEMENT à false) : les erreurs PHP sont écrites dans le journal
 // du serveur mais jamais affichées. Un message d'erreur montre des chemins de fichiers
@@ -24,6 +25,12 @@ class Creneau
     // La fin est exclue : à 11:00 pile, c'est fermé.
     public static function creneauActuel()
     {
+        // tests de régression : créneau imposé par le script de test (voir php/ModeTest.php)
+        $creneauImpose = ModeTest::creneauImpose();
+        if ($creneauImpose !== null) {
+            return $creneauImpose === 'ferme' ? null : $creneauImpose;
+        }
+
         // en local, on peut forcer l'ouverture pour tester (voir config.php)
         if (MODE_DEVELOPPEMENT && in_array(CRENEAU_FORCE, ['midi', 'soir'], true)) {
             return CRENEAU_FORCE;

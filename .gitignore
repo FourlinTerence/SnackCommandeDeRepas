@@ -9,3 +9,6 @@ php/BDD/config.php
 
 # Fichiers de mise en ligne (config.php de production avec le mot de passe de la base)
 deploiement/
+
+# Jeton temporaire des tests de régression (créé et effacé par tests/regression.php)
+tests/.jeton-test

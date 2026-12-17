@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../ModeTest.php';
 
 // En ligne (MODE_DEVELOPPEMENT à false) : les erreurs PHP sont écrites dans le journal
 // du serveur mais jamais affichées. Un message d'erreur montre des chemins de fichiers
@@ -18,7 +19,8 @@ class MaConnexion
     public function __construct()
     {
         try {
-            $dsn = "mysql:host=" . BDD_HOTE . ";dbname=" . BDD_NOM . ";charset=utf8mb4";
+            // pendant les tests de régression : base de test (voir php/ModeTest.php)
+            $dsn = "mysql:host=" . BDD_HOTE . ";dbname=" . ModeTest::nomBase() . ";charset=utf8mb4";
             $this->connexionPDO = new PDO($dsn, BDD_UTILISATEUR, BDD_MOT_DE_PASSE);
             $this->connexionPDO->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $this->connexionPDO->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
